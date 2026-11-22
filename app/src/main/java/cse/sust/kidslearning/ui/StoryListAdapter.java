@@ -1,0 +1,77 @@
+package cse.sust.kidslearning.ui;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+import cse.sust.kidslearning.R;
+import cse.sust.kidslearning.databinding.ItemStoryCardBinding;
+import cse.sust.kidslearning.model.Story;
+import cse.sust.kidslearning.util.FontHelper;
+
+/**
+ * RecyclerView adapter rendering illustrated gradient cards for all short stories.
+ */
+public class StoryListAdapter extends RecyclerView.Adapter<StoryListAdapter.StoryViewHolder> {
+
+    public interface OnStoryClickListener {
+        void onStorySelected(@NonNull Story story);
+    }
+
+    private final List<Story> stories;
+    private final OnStoryClickListener listener;
+
+    public StoryListAdapter(@NonNull List<Story> stories, @NonNull OnStoryClickListener listener) {
+        this.stories = stories;
+        this.listener = listener;
+    }
+
+    @NonNull
+    @Override
+    public StoryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        ItemStoryCardBinding binding = ItemStoryCardBinding.inflate(
+                LayoutInflater.from(parent.getContext()),
+                parent,
+                false
+        );
+        return new StoryViewHolder(binding);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull StoryViewHolder holder, int position) {
+        holder.bind(stories.get(position));
+    }
+
+    @Override
+    public int getItemCount() {
+        return stories.size();
+    }
+
+    final class StoryViewHolder extends RecyclerView.ViewHolder {
+
+        private final ItemStoryCardBinding binding;
+
+        StoryViewHolder(@NonNull ItemStoryCardBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
+
+        void bind(@NonNull Story story) {
+            Context context = binding.getRoot().getContext();
+            binding.cardGradientBg.setBackgroundResource(story.getGradientRes());
+            binding.ivStoryCover.setImageResource(story.getCoverImageRes());
+            binding.tvStoryTitle.setText(story.getTitleBangla());
+            binding.tvStoryEnglishTitle.setText(story.getTitleEnglish());
+            binding.tvStoryMeta.setText(
+                    context.getString(R.string.story_pages_format, story.getPages().size())
+            );
+            FontHelper.applyBanglaFont(binding.tvStoryTitle, binding.tvStoryMeta);
+            binding.storyCard.setOnClickListener(v -> listener.onStorySelected(story));
+        }
+    }
+}

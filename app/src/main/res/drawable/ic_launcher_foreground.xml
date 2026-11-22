@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Graduation cap + star learning emblem centered inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30L26,44l28,14 22.4,-11.2V62h5.6V44L54,30z" />
+    <path
+        android:fillColor="#FFF3C4"
+        android:pathData="M35.6,53.2v12.4c0,5.2 8.2,10.4 18.4,10.4s18.4,-5.2 18.4,-10.4V53.2L54,62.4 35.6,53.2z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M79.2,62m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
+</vector>

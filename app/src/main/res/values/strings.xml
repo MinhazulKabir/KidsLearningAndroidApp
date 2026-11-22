@@ -1,34 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kids Learning</string>
-    <string name="x1"> 1</string>
-    <string name="x2"> 2</string>
-    <string name="x3"> 3</string>
-    <string name="x4"> 4</string>
-    <string name="x5"> 5</string>
-    <string name="x6"> 6</string>
-    <string name="x7"> 7</string>
-    <string name="x8"> 8</string>
-    <string name="x9"> 9</string>
-    <string name="x0"> 10</string>
-    <string name="onetop1">1        One</string>
-    <string name="twotop2">2        Two</string>
-    <string name="threetop3">3      Three</string>
-    <string name="fourtop4">4       Four</string>
-    <string name="fivetop5">5       Five</string>
-    <string name="sixtop6">6        Six</string>
-    <string name="seventop7">7      Seven</string>
-    <string name="eighttop8">8      Eight</string>
-    <string name="ninetop9">9       Nine</string>
-    <string name="tentop0">10       Ten</string>
-    <string name="onedown1">One    Bird</string>
-    <string name="twodown2">Two    Birds</string>
-    <string name="threedown3">Three    Birds</string>
-    <string name="fourdown4">Four    Birds</string>
-    <string name="fivedown5">Five    Birds</string>
-    <string name="sixdown6">Six    Birds</string>
-    <string name="sevendown7">Seven    Birds</string>
-    <string name="eightdown8">Eight    Birds</string>
-    <string name="ninedown9">Nine    Birds</string>
-    <string name="tendown0">Ten    Birds</string>
+    <string name="home_greeting">Fun Learning World</string>
+    <string name="home_subtitle">Explore alphabets, numbers, stories &amp; games</string>
 
+    <!-- Home Categories -->
+    <string name="menu_alphabet">Alphabet</string>
+    <string name="menu_alphabet_sub">বাংলা ও English</string>
+    <string name="menu_numbers">Numbers</string>
+    <string name="menu_numbers_sub">1 – 10 Counting</string>
+    <string name="menu_stories">Stories</string>
+    <string name="menu_stories_sub">5 Audio Tales</string>
+    <string name="menu_quiz">Quiz Games</string>
+    <string name="menu_quiz_sub">Word Catcher</string>
+
+    <!-- Alphabet Hub -->
+    <string name="title_alphabet_hub">Alphabet Learning</string>
+    <string name="subtitle_alphabet_hub">Choose a script to start learning</string>
+    <string name="card_english_az">English Alphabet</string>
+    <string name="card_english_az_sub">A to Z • 26 Letters</string>
+    <string name="card_bangla_vowels">বাংলা স্বরবর্ণ</string>
+    <string name="card_bangla_vowels_sub">অ থেকে ঔ • ১১টি বর্ণ</string>
+    <string name="card_bangla_consonants">বাংলা ব্যঞ্জনবর্ণ</string>
+    <string name="card_bangla_consonants_sub">ক থেকে ঁ • ৩৯টি বর্ণ</string>
+
+    <!-- Learning Pager -->
+    <string name="title_english_alphabet">English Alphabet</string>
+    <string name="title_bangla_vowels">বাংলা স্বরবর্ণ</string>
+    <string name="title_bangla_consonants">বাংলা ব্যঞ্জনবর্ণ</string>
+    <string name="title_numbers">Numbers • সংখ্যা</string>
+    <string name="action_listen">Listen</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_next">Next</string>
+    <string name="progress_format">%1$d / %2$d</string>
+
+    <!-- Stories -->
+    <string name="title_stories">Short Stories • গল্প</string>
+    <string name="subtitle_stories">Listen &amp; read fun moral stories in Bangla</string>
+    <string name="story_pages_format">%1$dটি অংশ • অডিওসহ</string>
+    <string name="story_tap_audio">অডিও শুনতে প্লে বাটনে ট্যাপ করুন</string>
+    <string name="story_playing">অডিও চলছে…</string>
+    <string name="story_paused">বিরতি দেওয়া হয়েছে</string>
+
+    <!-- Quiz Hub -->
+    <string name="title_quiz_hub">Word Catcher Quiz</string>
+    <string name="subtitle_quiz_hub">Catch correctly spelled words &amp; beat your best score!</string>
+    <string name="quiz_english_title">English Word Game</string>
+    <string name="quiz_english_desc">Catch right English words, dodge misspelled ones</string>
+    <string name="quiz_bangla_title">বাংলা শব্দ খেলা</string>
+    <string name="quiz_bangla_desc">সঠিক বাংলা বানান ধরো, ভুল বানান এড়িয়ে চলো</string>
+    <string name="best_score_en">Best Score: %1$d</string>
+    <string name="best_score_bn">সর্বোচ্চ স্কোর: %1$d</string>
+
+    <!-- Word Catch Game -->
+    <string name="game_score_en">Score: %1$d</string>
+    <string name="game_score_bn">স্কোর: %1$d</string>
+    <string name="game_title_en">Alphabet Quiz</string>
+    <string name="game_title_bn">বাংলা অক্ষর খেলা</string>
+    <string name="game_guide_en">Hold screen to fly up, release to drop down.\nCatch correctly spelled words (+10 / +15).\nAvoid wrong spellings!</string>
+    <string name="game_guide_bn">উপরে উঠতে স্ক্রিন ধরে রাখো, নিচে নামতে ছেড়ে দাও।\nসঠিক বানানের শব্দ ধরলে +১০ / +১৫ পয়েন্ট।\nভুল বানান ধরলে খেলা শেষ!</string>
+    <string name="game_start_en">Start Playing</string>
+    <string name="game_start_bn">খেলা শুরু করুন</string>
+    <string name="game_hint_hold_en">Hold to fly up • Release to go down</string>
+    <string name="game_hint_hold_bn">উপরে উঠতে ধরে রাখো • নিচে নামতে ছেড়ে দাও</string>
+
+    <!-- Game Result -->
+    <string name="result_game_over_en">Great Effort!</string>
+    <string name="result_game_over_bn">দারুণ খেলেছো!</string>
+    <string name="result_your_score_en">Your Score</string>
+    <string name="result_your_score_bn">তোমার স্কোর</string>
+    <string name="result_new_best_en">New High Score!</string>
+    <string name="result_new_best_bn">নতুন সর্বোচ্চ স্কোর!</string>
+    <string name="result_play_again_en">Play Again</string>
+    <string name="result_play_again_bn">আবার খেলুন</string>
+    <string name="result_back_menu_en">Quiz Menu</string>
+    <string name="result_back_menu_bn">কুইজ মেনু</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_back">Go back</string>
+    <string name="cd_play_pause">Play or pause story audio</string>
+    <string name="cd_speak">Pronounce word</string>
+    <string name="cd_character">Player character</string>
+    <string name="cd_illustration">Learning illustration</string>
 </resources>

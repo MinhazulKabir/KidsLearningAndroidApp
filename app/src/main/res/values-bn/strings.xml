@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">কিডস লার্নিং</string>
+    <string name="home_greeting">আনন্দের শেখার জগৎ</string>
+    <string name="home_subtitle">বর্ণমালা, সংখ্যা, গল্প ও মজার কুইজ</string>
+
+    <!-- Home Categories -->
+    <string name="menu_alphabet">বর্ণমালা</string>
+    <string name="menu_alphabet_sub">বাংলা ও English</string>
+    <string name="menu_numbers">সংখ্যা</string>
+    <string name="menu_numbers_sub">১ – ১০ গণনা</string>
+    <string name="menu_stories">গল্প</string>
+    <string name="menu_stories_sub">৫টি অডিও গল্প</string>
+    <string name="menu_quiz">কুইজ খেলা</string>
+    <string name="menu_quiz_sub">শব্দ ধরার খেলা</string>
+
+    <!-- Alphabet Hub -->
+    <string name="title_alphabet_hub">বর্ণমালা শিক্ষা</string>
+    <string name="subtitle_alphabet_hub">পছন্দের বিভাগ বেছে নাও</string>
+
+    <!-- Learning Pager -->
+    <string name="action_listen">শুনুন</string>
+    <string name="action_previous">পূর্ববর্তী</string>
+    <string name="action_next">পরবর্তী</string>
+
+    <!-- Stories -->
+    <string name="title_stories">ছোটদের গল্প</string>
+    <string name="subtitle_stories">ছবি ও অডিওসহ ৫টি শিক্ষণীয় গল্প</string>
+
+    <!-- Quiz Hub -->
+    <string name="title_quiz_hub">কুইজ খেলা</string>
+    <string name="subtitle_quiz_hub">সঠিক শব্দ ধরে সর্বোচ্চ স্কোর গড়ো!</string>
+</resources>

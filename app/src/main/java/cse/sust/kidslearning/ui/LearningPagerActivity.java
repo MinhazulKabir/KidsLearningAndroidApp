@@ -1,0 +1,182 @@
+package cse.sust.kidslearning.ui;
+
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.viewpager2.widget.ViewPager2;
+
+import com.google.android.material.tabs.TabLayoutMediator;
+
+import java.util.List;
+
+import cse.sust.kidslearning.R;
+import cse.sust.kidslearning.data.LearningRepository;
+import cse.sust.kidslearning.data.LearningRepository.Category;
+import cse.sust.kidslearning.databinding.ActivityLearningPagerBinding;
+import cse.sust.kidslearning.model.LearningItem;
+import cse.sust.kidslearning.util.FontHelper;
+import cse.sust.kidslearning.util.SpeechHelper;
+import cse.sust.kidslearning.util.WindowInsetsHelper;
+
+/**
+ * Single data-driven ViewPager2 screen powering English A-Z, Bangla Vowels,
+ * Bangla Consonants, and Numbers 1-10 with swipe, tab navigation, and tap-to-speak audio.
+ */
+public class LearningPagerActivity extends AppCompatActivity {
+
+    private static final String EXTRA_CATEGORY = "extra_category";
+
+    private ActivityLearningPagerBinding binding;
+    private List<LearningItem> items;
+    private SpeechHelper speechHelper;
+    private TabLayoutMediator tabMediator;
+
+    public static Intent createIntent(@NonNull Context context, @NonNull Category category) {
+        Intent intent = new Intent(context, LearningPagerActivity.class);
+        intent.putExtra(EXTRA_CATEGORY, category.name());
+        return intent;
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        binding = ActivityLearningPagerBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        WindowInsetsHelper.setupEdgeToEdge(
+                this,
+                binding.rootLayout,
+                binding.headerContainer,
+                binding.bottomControls
+        );
+
+        Category category = parseCategory(getIntent().getStringExtra(EXTRA_CATEGORY));
+        boolean isBanglaScript = category == Category.BANGLA_VOWELS
+                || category == Category.BANGLA_CONSONANTS;
+
+        items = LearningRepository.getLearningItems(category);
+        speechHelper = new SpeechHelper(this, isBanglaScript);
+
+        configureHeader(category);
+        setupPager(isBanglaScript);
+        setupNavigationControls();
+    }
+
+    private Category parseCategory(String rawName) {
+        if (rawName != null) {
+            try {
+                return Category.valueOf(rawName);
+            } catch (IllegalArgumentException ignored) {
+                // Fall back to default category
+            }
+        }
+        return Category.ENGLISH_ALPHABET;
+    }
+
+    private void configureHeader(@NonNull Category category) {
+        int titleRes;
+        switch (category) {
+            case BANGLA_VOWELS:
+                titleRes = R.string.title_bangla_vowels;
+                break;
+            case BANGLA_CONSONANTS:
+                titleRes = R.string.title_bangla_consonants;
+                break;
+            case NUMBERS:
+                titleRes = R.string.title_numbers;
+                break;
+            case ENGLISH_ALPHABET:
+            default:
+                titleRes = R.string.title_english_alphabet;
+                break;
+        }
+        binding.tvTitle.setText(titleRes);
+        FontHelper.applyBanglaFont(binding.tvTitle);
+        binding.btnBack.setOnClickListener(v -> finish());
+    }
+
+    private void setupPager(boolean isBanglaScript) {
+        LearningCardAdapter adapter = new LearningCardAdapter(
+                items,
+                isBanglaScript,
+                item -> speechHelper.speak(item.getSpeechText())
+        );
+
+        binding.viewPager.setAdapter(adapter);
+        binding.viewPager.setOffscreenPageLimit(1);
+        binding.viewPager.setPageTransformer((page, position) -> {
+            float absPos = Math.abs(position);
+            page.setAlpha(Math.max(0.65f, 1f - absPos * 0.35f));
+            float scale = 0.92f + (1f - Math.min(absPos, 1f)) * 0.08f;
+            page.setScaleX(scale);
+            page.setScaleY(scale);
+        });
+
+        tabMediator = new TabLayoutMediator(binding.tabLayout, binding.viewPager, (tab, position) ->
+                tab.setText(items.get(position).getSymbol())
+        );
+        tabMediator.attach();
+
+        binding.viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                updatePageState(position);
+            }
+        });
+
+        updatePageState(0);
+    }
+
+    private void setupNavigationControls() {
+        binding.btnPrevious.setOnClickListener(v -> {
+            int current = binding.viewPager.getCurrentItem();
+            if (current > 0) {
+                binding.viewPager.setCurrentItem(current - 1, true);
+            }
+        });
+
+        binding.btnNext.setOnClickListener(v -> {
+            int current = binding.viewPager.getCurrentItem();
+            if (current < items.size() - 1) {
+                binding.viewPager.setCurrentItem(current + 1, true);
+            }
+        });
+
+        binding.btnSpeak.setOnClickListener(v -> {
+            int current = binding.viewPager.getCurrentItem();
+            if (current >= 0 && current < items.size()) {
+                speechHelper.speak(items.get(current).getSpeechText());
+            }
+        });
+    }
+
+    private void updatePageState(int position) {
+        binding.tvProgress.setText(getString(R.string.progress_format, position + 1, items.size()));
+        binding.btnPrevious.setEnabled(position > 0);
+        binding.btnPrevious.setAlpha(position > 0 ? 1.0f : 0.45f);
+        binding.btnNext.setEnabled(position < items.size() - 1);
+        binding.btnNext.setAlpha(position < items.size() - 1 ? 1.0f : 0.45f);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (speechHelper != null) {
+            speechHelper.stop();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tabMediator != null) {
+            tabMediator.detach();
+        }
+        if (speechHelper != null) {
+            speechHelper.shutdown();
+        }
+        super.onDestroy();
+    }
+}
