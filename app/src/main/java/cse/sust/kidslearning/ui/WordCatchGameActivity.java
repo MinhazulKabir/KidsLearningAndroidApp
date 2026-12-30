@@ -5,8 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.RectF;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
@@ -33,7 +31,6 @@ import cse.sust.kidslearning.util.WindowInsetsHelper;
 public class WordCatchGameActivity extends AppCompatActivity {
 
     private static final String EXTRA_IS_BANGLA = "extra_is_bangla";
-    private static final long FRAME_INTERVAL_MS = 16L; // ~60 FPS
     private static final float MAX_DELTA_SECONDS = 0.05f;
     private static final float PLAYER_SPEED_HEIGHT_RATIO = 0.72f;
     private static final float MAX_DIFFICULTY_MULTIPLIER = 1.65f;
@@ -48,7 +45,7 @@ public class WordCatchGameActivity extends AppCompatActivity {
     private final List<FloatingWord> floatingWords = new ArrayList<>();
     private final RectF playerRect = new RectF();
     private final RectF wordRect = new RectF();
-    private final Handler gameHandler = new Handler(Looper.getMainLooper());
+    private boolean muted;
 
     private boolean isGameStarted;
     private boolean isGameRunning;
@@ -72,7 +69,7 @@ public class WordCatchGameActivity extends AppCompatActivity {
 
             updateGame(dt);
             if (!isGameOver && isGameRunning) {
-                gameHandler.postDelayed(this, FRAME_INTERVAL_MS);
+                binding.gameFrame.postOnAnimation(this);
             }
         }
     };
@@ -90,7 +87,7 @@ public class WordCatchGameActivity extends AppCompatActivity {
         binding = ActivityWordCatchGameBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout, binding.gameHud, null);
+        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout);
 
         isBangla = getIntent().getBooleanExtra(EXTRA_IS_BANGLA, false);
         correctWords = LearningRepository.getQuizCorrectWords(isBangla);
@@ -98,14 +95,34 @@ public class WordCatchGameActivity extends AppCompatActivity {
         soundPlayer = new SoundPlayer(this);
         hitPaddingPx = 8f * getResources().getDisplayMetrics().density;
 
+        muted = getPreferences(MODE_PRIVATE).getBoolean("mute", false);
+        updateSoundButton();
+        binding.btnSound.setOnClickListener(v -> {
+            muted = !muted;
+            getPreferences(MODE_PRIVATE).edit().putBoolean("mute", muted).apply();
+            updateSoundButton();
+        });
+        if (savedInstanceState != null) score = savedInstanceState.getInt("score");
         configureLabels();
         setupFloatingWords();
 
         binding.btnBack.setOnClickListener(v -> finish());
-        binding.btnStartGame.setOnClickListener(v -> startGame());
+        binding.btnPauseGame.setOnClickListener(v -> showPause());
+        binding.btnStartGame.setOnClickListener(v -> {
+            if (isGameStarted) {
+                binding.startOverlay.setVisibility(View.GONE);
+                binding.btnPauseGame.setVisibility(View.VISIBLE);
+                resumeGameLoop();
+            } else {
+                startGame();
+            }
+        });
+        if (savedInstanceState != null && savedInstanceState.getBoolean("started")) {
+            binding.btnStartGame.setText(R.string.resume_game);
+        }
 
         binding.gameFrame.setOnTouchListener((v, event) -> {
-            if (!isGameStarted || isGameOver) {
+            if (!isGameRunning || isGameOver) {
                 return false;
             }
             int action = event.getActionMasked();
@@ -118,6 +135,18 @@ public class WordCatchGameActivity extends AppCompatActivity {
             }
             return true;
         });
+    }
+
+    private void updateSoundButton() {
+        binding.btnSound.setImageResource(muted ? R.drawable.ic_muted : R.drawable.ic_volume);
+        binding.btnSound.setContentDescription(getString(muted ? R.string.unmute : R.string.mute));
+    }
+
+    private void showPause() {
+        pauseGameLoop();
+        binding.btnPauseGame.setVisibility(View.INVISIBLE);
+        binding.btnStartGame.setText(R.string.resume_game);
+        binding.startOverlay.setVisibility(View.VISIBLE);
     }
 
     private void configureLabels() {
@@ -162,7 +191,7 @@ public class WordCatchGameActivity extends AppCompatActivity {
         isGameStarted = true;
         isGameOver = false;
         isHoldingUp = false;
-        score = 0;
+        binding.btnPauseGame.setVisibility(View.VISIBLE);
         updateScoreHud();
 
         binding.startOverlay.setVisibility(View.GONE);
@@ -229,11 +258,11 @@ public class WordCatchGameActivity extends AppCompatActivity {
 
             if (RectF.intersects(playerRect, wordRect)) {
                 if (word.isWrong) {
-                    handleGameOver();
+                    handleGameOver(word.index);
                     return;
                 } else {
                     score += word.points;
-                    soundPlayer.playHitSound();
+                    if (!muted) soundPlayer.playHitSound();
                     updateScoreHud();
                     pulseScoreView();
                     respawnWord(word, frameWidth, frameHeight, randomExtraOffset(frameWidth));
@@ -249,7 +278,8 @@ public class WordCatchGameActivity extends AppCompatActivity {
             float extraOffsetX
     ) {
         String[] pool = word.isWrong ? wrongWords : correctWords;
-        word.view.setText(pool[random.nextInt(pool.length)]);
+        word.index = random.nextInt(pool.length);
+        word.view.setText(pool[word.index]);
         word.view.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
 
         word.measuredWidth = word.view.getMeasuredWidth();
@@ -259,7 +289,19 @@ public class WordCatchGameActivity extends AppCompatActivity {
         int availableHeight = Math.max(1, frameHeight - word.measuredHeight - verticalMargin - bottomSafeMargin);
 
         word.x = frameWidth + extraOffsetX;
-        word.y = verticalMargin + random.nextInt(availableHeight);
+        // Prefer a clear horizontal path so moving labels remain legible.
+        for (int attempt = 0; attempt < 12; attempt++) {
+            word.y = verticalMargin + random.nextInt(availableHeight);
+            boolean clear = true;
+            for (FloatingWord other : floatingWords) {
+                if (word != other && word.y < other.y + other.measuredHeight
+                        && word.y + word.measuredHeight > other.y) {
+                    clear = false;
+                    break;
+                }
+            }
+            if (clear) break;
+        }
         word.view.setX(word.x);
         word.view.setY(word.y);
     }
@@ -268,12 +310,13 @@ public class WordCatchGameActivity extends AppCompatActivity {
         return frameWidth * (0.08f + random.nextFloat() * 0.45f);
     }
 
-    private void handleGameOver() {
+    private void handleGameOver(int index) {
         isGameOver = true;
         pauseGameLoop();
-        soundPlayer.playOverSound();
+        if (!muted) soundPlayer.playOverSound();
 
-        startActivity(GameResultActivity.createIntent(this, score, isBangla));
+        startActivity(GameResultActivity.createIntent(this, score, isBangla,
+                getString(R.string.correction, wrongWords[index], correctWords[index])));
         finish();
     }
 
@@ -292,25 +335,26 @@ public class WordCatchGameActivity extends AppCompatActivity {
         if (!isGameRunning && isGameStarted && !isGameOver) {
             isGameRunning = true;
             lastFrameTimeMs = SystemClock.uptimeMillis();
-            gameHandler.post(gameLoop);
+            binding.gameFrame.postOnAnimation(gameLoop);
         }
     }
 
     private void pauseGameLoop() {
         isGameRunning = false;
         isHoldingUp = false;
-        gameHandler.removeCallbacks(gameLoop);
+        binding.gameFrame.removeCallbacks(gameLoop);
     }
 
     @Override
-    protected void onResume() {
-        super.onResume();
-        resumeGameLoop();
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean("started", isGameStarted);
+        outState.putInt("score", score);
     }
 
     @Override
     protected void onPause() {
-        pauseGameLoop();
+        if (isGameRunning) showPause();
         super.onPause();
     }
 
@@ -328,6 +372,7 @@ public class WordCatchGameActivity extends AppCompatActivity {
         final float speedWidthRatio;
         final int points;
         final boolean isWrong;
+        int index;
         float x;
         float y;
         int measuredWidth;

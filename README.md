@@ -1,45 +1,34 @@
-# Kids Learning Android App
+# Kids Learning
 
-A modern, kid-friendly bilingual (Bangla & English) Android learning application originally created in 2016 and fully refactored for modern Android devices (Android 5.0 Lollipop through Android 15+).
+বাংলা ও ইংরেজিতে বর্ণ, সংখ্যা, গল্প আর বানান শেখার Android অ্যাপ। **Android 10 (API 29) বা পরবর্তী সংস্করণ** প্রয়োজন।
 
-## Features
-- **Alphabet Learning**: English (`A–Z`), Bangla Vowels (`স্বরবর্ণ`, 11 letters), and complete Bangla Consonants (`ব্যঞ্জনবর্ণ`, 39 letters) with interactive flashcards and built-in Text-to-Speech pronunciation.
-- **Number Counting (`1–10`)**: Bilingual counting cards (`1 • ১` to `10 • ১০`) with illustrations and audio pronunciation.
-- **Bangla Short Stories**: 5 illustrated moral stories with part-by-part audio narration and interactive playback controls.
-- **Word Catcher Quiz**: Smooth English and Bangla spelling games with separate persistent high scores and sound effects.
+## ব্যবহার
 
-## Project Structure
-```text
-app/src/main/java/cse/sust/kidslearning/
-├── data/
-│   └── LearningRepository.java      # Centralized data for alphabets, numbers, stories, quizzes & scores
-├── model/
-│   ├── LearningItem.java            # Immutable flashcard item model
-│   ├── Story.java                   # Story metadata & page list model
-│   └── StoryPage.java               # Illustrated audio page model
-├── ui/
-│   ├── MainActivity.java            # Home dashboard (2x2 gradient cards)
-│   ├── AlphabetMenuActivity.java    # Bangla & English alphabet hub
-│   ├── LearningPagerActivity.java   # Unified ViewPager2 flashcard learner
-│   ├── LearningCardAdapter.java     # RecyclerView adapter for flashcards
-│   ├── StoryListActivity.java       # Story selection list
-│   ├── StoryListAdapter.java        # RecyclerView adapter for story cards
-│   ├── StoryReaderActivity.java     # Unified illustrated audio storybook reader
-│   ├── StoryPageAdapter.java        # RecyclerView adapter for story pages
-│   ├── QuizMenuActivity.java        # Quiz selection with saved high scores
-│   ├── WordCatchGameActivity.java   # Unified English & Bangla word-catching game
-│   └── GameResultActivity.java      # Celebratory score & high-score screen
-└── util/
-    ├── FontHelper.java              # Cached NikoshLight Bangla typeface loader
-    ├── SoundPlayer.java             # Lifecycle-safe SoundPool audio wrapper
-    ├── SpeechHelper.java            # Android TextToSpeech pronunciation helper
-    └── WindowInsetsHelper.java      # Edge-to-edge & display-cutout inset helper
+- **বর্ণমালা ও সংখ্যা** — ১১টি স্বরবর্ণ, ৩৯টি ব্যঞ্জনবর্ণ, ইংরেজি A–Z আর ১–১০ মিলে ৮৬টি ছবির কার্ড। সোয়াইপ করো বা উপরের ট্যাব থেকে বেছে নাও। কার্ড বা স্পিকার ছুঁলে উচ্চারণ শোনা যাবে।
+- **প্রিয় কার্ড** — তারায় চাপলে কার্ডটি প্রিয় তালিকায় যোগ হবে। আবার চাপলে সরে যাবে। হোমস্ক্রিনের তারা থেকে তালিকা খোলো। নিচের অগ্রগতি বারে চাপলে শেষ দেখা কার্ড খুলবে।
+- **গল্প** — ৫টি বাংলা গল্পের ২০টি অংশে ছবি ও অডিও আছে। প্লে, বিরতি, অডিও এগিয়ে বা পিছিয়ে নেওয়া এবং একটানা শোনার সুবিধা আছে। গল্প খুললে শেষ দেখা অংশ ফিরে আসবে।
+- **ছবির কুইজ** — বিভাগ বেছে নিয়ে পাঁচটি ছবির নাম মেলাও। ভুল হলে সঠিক উত্তর দেখা যাবে।
+- **শব্দ ধরার খেলা** — স্ক্রিন চেপে ধরলে খেলোয়াড় উপরে ওঠে, ছাড়লে নিচে নামে। সঠিক বানানে ১০ বা ১৫ পয়েন্ট। ভুল বানানে খেলা শেষ হলে সঠিক বানান দেখা যাবে। বাংলা ও ইংরেজির সর্বোচ্চ স্কোর আলাদা।
+
+হোমস্ক্রিন থেকে বাংলা বা ইংরেজি বেছে নেওয়া যায়। ছবি, গল্প ও খেলার জন্য ইন্টারনেট লাগে না। কার্ডের উচ্চারণ ফোনের Text-to-Speech ইঞ্জিনের ওপর নির্ভর করে। অফলাইনে শুনতে সংশ্লিষ্ট ভাষার ভয়েস ফোনে ইনস্টল রাখুন।
+
+## গোপনীয়তা
+
+অ্যাপটি অ্যাকাউন্ট, বিজ্ঞাপন, ট্র্যাকার বা ইন্টারনেট অনুমতি ব্যবহার করে না। অগ্রগতি, প্রিয় কার্ড, স্কোর ও খেলার শব্দের পছন্দ ডিভাইসে থাকে। অ্যাপের ডেটা মুছে দিলে সেগুলোও মুছে যাবে।
+
+## বিল্ড ও পরীক্ষা
+
+JDK 17, Android SDK Platform 35 ও Build Tools 35.0.0 প্রয়োজন। Android Studio-তে প্রোজেক্ট খুলুন অথবা SDK-এর অবস্থান `ANDROID_HOME` বা `local.properties`-এ দিয়ে প্রোজেক্টের মূল ফোল্ডার থেকে চালান।
+
+```sh
+./gradlew assembleDebug
+./gradlew testDebugUnitTest lintDebug
+./gradlew connectedDebugAndroidTest
+./gradlew assembleRelease
 ```
 
-## Requirements & Build
-- **Android Studio**: Ladybug / Meerkat (or newer)
-- **JDK**: 17
-- **Gradle**: 8.11.1 / **AGP**: 8.9.1
-- **SDK**: `minSdk 21`, `compileSdk 35`, `targetSdk 35`
+Android 10 ও 15-এর স্ক্রিন পরীক্ষা ডিফল্টভাবে চলে। Android 11, 12, 12L, 13 ও 14-সহ সব কটি সিমুলেটেড পরিবেশে পরীক্ষা করতে `./gradlew testDebugUnitTest -PallApis` চালান।
 
-Open the project in Android Studio, allow Gradle Sync to finish, and run on any Android device or emulator.
+প্রথমবার Gradle ও Robolectric-এর নির্ভরতা ডাউনলোড করতে ইন্টারনেট লাগে। `connectedDebugAndroidTest` চালাতে Android 10+ ডিভাইস বা এমুলেটর সংযুক্ত রাখুন।
+
+ডিবাগ APK পাবেন `app/build/outputs/apk/debug/app-debug.apk`-এ। রিলিজ বিল্ডে R8 ও resource shrinking চালু আছে। `app/build/outputs/apk/release/`-এর APK প্রকাশের আগে নিজস্ব রিলিজ কী দিয়ে সাইন করুন।

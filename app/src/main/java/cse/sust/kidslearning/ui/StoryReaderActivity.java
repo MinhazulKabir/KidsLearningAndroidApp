@@ -2,6 +2,8 @@ package cse.sust.kidslearning.ui;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.AssetFileDescriptor;
+import android.content.res.Configuration;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
@@ -10,14 +12,17 @@ import android.widget.SeekBar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.tabs.TabLayoutMediator;
 
+import java.io.IOException;
 import java.util.List;
 
 import cse.sust.kidslearning.R;
 import cse.sust.kidslearning.data.LearningRepository;
+import cse.sust.kidslearning.data.StudyProgress;
 import cse.sust.kidslearning.databinding.ActivityStoryReaderBinding;
 import cse.sust.kidslearning.model.Story;
 import cse.sust.kidslearning.model.StoryPage;
@@ -39,13 +44,16 @@ public class StoryReaderActivity extends AppCompatActivity {
     private TabLayoutMediator tabMediator;
     private int currentPageIndex;
     private boolean userSeeking;
+    private boolean prepared;
+    private boolean playNext;
+    private StudyProgress progress;
 
     private final Handler progressHandler = new Handler(Looper.getMainLooper());
     private final Runnable progressUpdater = new Runnable() {
         @Override
         public void run() {
-            if (mediaPlayer != null && mediaPlayer.isPlaying() && !userSeeking) {
-                binding.seekBarAudio.setProgress(mediaPlayer.getCurrentPosition());
+            if (prepared && mediaPlayer.isPlaying()) {
+                if (!userSeeking) binding.seekBarAudio.setProgress(mediaPlayer.getCurrentPosition());
                 progressHandler.postDelayed(this, PROGRESS_POLL_MS);
             }
         }
@@ -63,13 +71,12 @@ public class StoryReaderActivity extends AppCompatActivity {
         binding = ActivityStoryReaderBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        WindowInsetsHelper.setupEdgeToEdge(
-                this,
-                binding.rootLayout,
-                binding.headerContainer,
-                null
-        );
+        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout);
 
+        Configuration config = getResources().getConfiguration();
+        if (config.screenWidthDp >= 500 && config.screenHeightDp < 520) {
+            placeAudioBesidePage();
+        }
         story = LearningRepository.getStoryById(getIntent().getStringExtra(EXTRA_STORY_ID));
         if (story == null) {
             finish();
@@ -77,11 +84,23 @@ public class StoryReaderActivity extends AppCompatActivity {
         }
 
         binding.tvStoryTitle.setText(story.getTitleBangla());
-        FontHelper.applyBanglaFont(binding.tvStoryTitle, binding.tvAudioStatus);
+        FontHelper.applyBanglaFont(binding.tvStoryTitle);
         binding.btnBack.setOnClickListener(v -> finish());
 
+        progress = new StudyProgress(this);
         setupPager(story.getPages());
         setupAudioControls();
+    }
+
+    private void placeAudioBesidePage() {
+        ConstraintSet layout = new ConstraintSet();
+        layout.clone(binding.rootLayout);
+        layout.constrainPercentWidth(R.id.audioControlsCard, 0.46f);
+        layout.clear(R.id.audioControlsCard, ConstraintSet.START);
+        layout.connect(R.id.audioControlsCard, ConstraintSet.TOP, R.id.headerContainer, ConstraintSet.BOTTOM);
+        layout.connect(R.id.viewPager, ConstraintSet.END, R.id.audioControlsCard, ConstraintSet.START);
+        layout.connect(R.id.viewPager, ConstraintSet.BOTTOM, ConstraintSet.PARENT_ID, ConstraintSet.BOTTOM);
+        layout.applyTo(binding.rootLayout);
     }
 
     private void setupPager(@NonNull List<StoryPage> pages) {
@@ -96,14 +115,22 @@ public class StoryReaderActivity extends AppCompatActivity {
             public void onPageSelected(int position) {
                 currentPageIndex = position;
                 releaseMediaPlayer();
+                progress.rememberPart(story.getId(), position);
                 updateNavigationState(position);
+                if (playNext) {
+                    playNext = false;
+                    loadAudio();
+                }
             }
         });
 
-        updateNavigationState(0);
+        currentPageIndex = progress.lastPart(story.getId(), pages.size());
+        binding.viewPager.setCurrentItem(currentPageIndex, false);
+        updateNavigationState(currentPageIndex);
     }
 
     private void setupAudioControls() {
+        binding.seekBarAudio.setEnabled(false);
         binding.btnPlayPause.setOnClickListener(v -> togglePlayback());
 
         binding.btnPrevPage.setOnClickListener(v -> {
@@ -121,7 +148,7 @@ public class StoryReaderActivity extends AppCompatActivity {
         binding.seekBarAudio.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser && mediaPlayer != null) {
+                if (fromUser && prepared && !userSeeking) {
                     mediaPlayer.seekTo(progress);
                 }
             }
@@ -133,6 +160,7 @@ public class StoryReaderActivity extends AppCompatActivity {
 
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
+                if (prepared) mediaPlayer.seekTo(seekBar.getProgress());
                 userSeeking = false;
             }
         });
@@ -140,36 +168,60 @@ public class StoryReaderActivity extends AppCompatActivity {
 
     private void togglePlayback() {
         if (mediaPlayer == null) {
-            StoryPage page = story.getPages().get(currentPageIndex);
-            mediaPlayer = MediaPlayer.create(this, page.getAudioRes());
-            if (mediaPlayer == null) {
-                return;
-            }
-            binding.seekBarAudio.setMax(mediaPlayer.getDuration());
-            mediaPlayer.setOnCompletionListener(mp -> {
-                progressHandler.removeCallbacks(progressUpdater);
-                binding.seekBarAudio.setProgress(0);
-                binding.btnPlayPause.setImageResource(R.drawable.ic_play);
-                binding.tvAudioStatus.setText(R.string.story_tap_audio);
-            });
-            mediaPlayer.start();
-            binding.btnPlayPause.setImageResource(R.drawable.ic_pause);
-            binding.tvAudioStatus.setText(R.string.story_playing);
-            progressHandler.post(progressUpdater);
-            return;
+            loadAudio();
+        } else if (prepared) {
+            setPlaying(!mediaPlayer.isPlaying());
         }
+    }
 
-        if (mediaPlayer.isPlaying()) {
-            mediaPlayer.pause();
-            progressHandler.removeCallbacks(progressUpdater);
-            binding.btnPlayPause.setImageResource(R.drawable.ic_play);
-            binding.tvAudioStatus.setText(R.string.story_paused);
-        } else {
-            mediaPlayer.start();
-            binding.btnPlayPause.setImageResource(R.drawable.ic_pause);
-            binding.tvAudioStatus.setText(R.string.story_playing);
-            progressHandler.post(progressUpdater);
+    private void loadAudio() {
+        StoryPage page = story.getPages().get(currentPageIndex);
+        MediaPlayer player = new MediaPlayer();
+        mediaPlayer = player;
+        binding.btnPlayPause.setEnabled(false);
+        player.setOnPreparedListener(mp -> {
+            if (mp != mediaPlayer) return;
+            prepared = true;
+            binding.btnPlayPause.setEnabled(true);
+            binding.seekBarAudio.setEnabled(true);
+            binding.seekBarAudio.setMax(mp.getDuration());
+            setPlaying(true);
+        });
+        player.setOnCompletionListener(mp -> {
+            if (mp != mediaPlayer) return;
+            releaseMediaPlayer();
+            if (binding.autoPlay.isChecked() && currentPageIndex + 1 < story.getPages().size()) {
+                playNext = true;
+                binding.viewPager.setCurrentItem(currentPageIndex + 1, true);
+            }
+        });
+        player.setOnErrorListener((mp, what, extra) -> {
+            if (mp == mediaPlayer) showAudioError();
+            return true;
+        });
+        try (AssetFileDescriptor audio = getResources().openRawResourceFd(page.getAudioRes())) {
+            player.setDataSource(audio);
+            player.prepareAsync();
+        } catch (IOException | IllegalArgumentException | IllegalStateException e) {
+            showAudioError();
         }
+    }
+
+    private void showAudioError() {
+        releaseMediaPlayer();
+        binding.tvAudioStatus.setText(R.string.audio_error);
+    }
+
+    private void setPlaying(boolean playing) {
+        progressHandler.removeCallbacks(progressUpdater);
+        if (playing) {
+            mediaPlayer.start();
+            progressHandler.post(progressUpdater);
+        } else {
+            mediaPlayer.pause();
+        }
+        binding.btnPlayPause.setImageResource(playing ? R.drawable.ic_pause : R.drawable.ic_play);
+        binding.tvAudioStatus.setText(playing ? R.string.story_playing : R.string.story_paused);
     }
 
     private void updateNavigationState(int position) {
@@ -184,12 +236,13 @@ public class StoryReaderActivity extends AppCompatActivity {
     private void releaseMediaPlayer() {
         progressHandler.removeCallbacks(progressUpdater);
         if (mediaPlayer != null) {
-            if (mediaPlayer.isPlaying()) {
-                mediaPlayer.stop();
-            }
             mediaPlayer.release();
             mediaPlayer = null;
         }
+        prepared = false;
+        userSeeking = false;
+        binding.btnPlayPause.setEnabled(true);
+        binding.seekBarAudio.setEnabled(false);
         binding.seekBarAudio.setProgress(0);
         binding.seekBarAudio.setMax(100);
         binding.btnPlayPause.setImageResource(R.drawable.ic_play);
@@ -198,13 +251,10 @@ public class StoryReaderActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
+        playNext = false;
+        if (!prepared) releaseMediaPlayer();
+        else if (mediaPlayer.isPlaying()) setPlaying(false);
         super.onPause();
-        if (mediaPlayer != null && mediaPlayer.isPlaying()) {
-            mediaPlayer.pause();
-            progressHandler.removeCallbacks(progressUpdater);
-            binding.btnPlayPause.setImageResource(R.drawable.ic_play);
-            binding.tvAudioStatus.setText(R.string.story_paused);
-        }
     }
 
     @Override
@@ -212,7 +262,7 @@ public class StoryReaderActivity extends AppCompatActivity {
         if (tabMediator != null) {
             tabMediator.detach();
         }
-        releaseMediaPlayer();
+        if (mediaPlayer != null) releaseMediaPlayer();
         super.onDestroy();
     }
 }

@@ -2,57 +2,53 @@ package cse.sust.kidslearning.util;
 
 import android.content.Context;
 import android.speech.tts.TextToSpeech;
-
-import androidx.annotation.NonNull;
+import android.widget.Toast;
 
 import java.util.Locale;
 
-/**
- * Safe wrapper around Android's built-in TextToSpeech for pronouncing flashcards.
- * Gracefully handles devices without a Bangla or English TTS voice installed.
- */
+import cse.sust.kidslearning.R;
+
+/** Queue one tap during initialization. Never read a card in the wrong language. */
 public final class SpeechHelper {
-
+    private final Context context;
     private TextToSpeech tts;
-    private boolean isReady;
+    private boolean initializing = true;
+    private boolean ready;
+    private String pending;
 
-    public SpeechHelper(@NonNull Context context, boolean useBangla) {
-        Locale targetLocale = useBangla ? new Locale("bn", "BD") : Locale.US;
-        tts = new TextToSpeech(context.getApplicationContext(), status -> {
-            if (status == TextToSpeech.SUCCESS && tts != null) {
-                int result = tts.setLanguage(targetLocale);
-                if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    if (useBangla) {
-                        // Try generic Bengali locale before falling back
-                        tts.setLanguage(new Locale("bn"));
-                    } else {
-                        tts.setLanguage(Locale.getDefault());
-                    }
-                }
-                tts.setSpeechRate(0.88f);
-                isReady = true;
+    public SpeechHelper(Context context, boolean bangla) {
+        this.context = context.getApplicationContext();
+        tts = new TextToSpeech(this.context, status -> {
+            initializing = false;
+            if (tts == null) return;
+            if (status == TextToSpeech.SUCCESS) {
+                Locale locale = bangla ? new Locale("bn", "BD") : Locale.US;
+                ready = tts.setLanguage(locale) >= 0
+                        || tts.setLanguage(new Locale(locale.getLanguage())) >= 0;
+                if (ready) tts.setSpeechRate(0.88f);
             }
+            if (pending != null) speak(pending);
+            pending = null;
         });
     }
 
-    public void speak(@NonNull String text) {
-        if (isReady && tts != null) {
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kids_learning_utterance");
+    public void speak(String text) {
+        if (initializing) {
+            pending = text;
+        } else if (!ready || tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "card") == TextToSpeech.ERROR) {
+            Toast.makeText(context, R.string.voice_error, Toast.LENGTH_SHORT).show();
         }
     }
 
     public void stop() {
-        if (tts != null) {
-            tts.stop();
-        }
+        pending = null;
+        if (ready) tts.stop();
     }
 
     public void shutdown() {
-        if (tts != null) {
-            tts.stop();
-            tts.shutdown();
-            tts = null;
-            isReady = false;
-        }
+        stop();
+        ready = false;
+        tts.shutdown();
+        tts = null;
     }
 }

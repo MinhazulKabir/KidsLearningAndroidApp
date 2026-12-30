@@ -1,70 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Brand & Primary Palette -->
-    <color name="primary">#5B4BFF</color>
+    <color name="primary">#5141CE</color>
     <color name="primary_dark">#4338CA</color>
     <color name="primary_soft">#EEF2FF</color>
     <color name="secondary">#FF6B8B</color>
-    <color name="accent_teal">#14B8A6</color>
-    <color name="accent_amber">#F59E0B</color>
 
     <!-- Surfaces & Neutrals -->
-    <color name="surface_white">#FFFFFF</color>
     <color name="surface_card_tint">#F8FAFF</color>
-    <color name="screen_grad_start">#EEF2FF</color>
-    <color name="screen_grad_center">#F5F3FF</color>
-    <color name="screen_grad_end">#FFF1F5</color>
 
     <!-- Typography -->
-    <color name="text_primary">#1E1B4B</color>
-    <color name="text_secondary">#4B5563</color>
-    <color name="text_muted">#6B7280</color>
+    <color name="text_primary">#172958</color>
+    <color name="text_secondary">#344674</color>
+    <color name="text_muted">#425077</color>
     <color name="text_on_gradient">#FFFFFF</color>
-    <color name="text_on_gradient_muted">#E6FFFFFF</color>
 
     <!-- Translucent Overlays (Glassmorphism) -->
     <color name="glass_white_25">#40FFFFFF</color>
     <color name="glass_white_40">#66FFFFFF</color>
-    <color name="glass_white_85">#D9FFFFFF</color>
-    <color name="overlay_scrim">#B31E1B4B</color>
+    <color name="overlay_scrim">#4588A6F7</color>
 
     <!-- Hero Gradient -->
     <color name="hero_start">#4F46E5</color>
-    <color name="hero_center">#6D28D9</color>
     <color name="hero_end">#9333EA</color>
 
-    <!-- Category Gradients -->
-    <color name="grad_alphabet_start">#FF5F7E</color>
-    <color name="grad_alphabet_end">#FF8E53</color>
-
-    <color name="grad_numbers_start">#0284C7</color>
-    <color name="grad_numbers_end">#14B8A6</color>
-
-    <color name="grad_stories_start">#7C3AED</color>
-    <color name="grad_stories_end">#4F46E5</color>
-
-    <color name="grad_quiz_start">#F59E0B</color>
-    <color name="grad_quiz_end">#EA580C</color>
-
-    <color name="grad_bangla_vowel_start">#10B981</color>
-    <color name="grad_bangla_vowel_end">#047857</color>
-
-    <color name="grad_bangla_consonant_start">#9333EA</color>
-    <color name="grad_bangla_consonant_end">#DB2777</color>
-
-    <color name="grad_english_start">#2563EB</color>
-    <color name="grad_english_end">#0891B2</color>
-
     <!-- Game & Result -->
-    <color name="game_sky_start">#DBEAFE</color>
-    <color name="game_sky_center">#EDE9FE</color>
-    <color name="game_sky_end">#FCE7F3</color>
-    <color name="word_chip_stroke">#C4B5FD</color>
 
-    <color name="result_start">#4338CA</color>
-    <color name="result_center">#7C3AED</color>
-    <color name="result_end">#DB2777</color>
     <color name="badge_gold">#FBBF24</color>
-    <color name="success_green">#059669</color>
-    <color name="danger_rose">#E11D48</color>
 </resources>

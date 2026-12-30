@@ -24,10 +24,11 @@ public class GameResultActivity extends AppCompatActivity {
 
     private ActivityGameResultBinding binding;
 
-    public static Intent createIntent(@NonNull Context context, int score, boolean isBangla) {
+    public static Intent createIntent(@NonNull Context context, int score, boolean isBangla, String correction) {
         Intent intent = new Intent(context, GameResultActivity.class);
         intent.putExtra(EXTRA_SCORE, score);
         intent.putExtra(EXTRA_IS_BANGLA, isBangla);
+        intent.putExtra("correction", correction);
         return intent;
     }
 
@@ -37,12 +38,15 @@ public class GameResultActivity extends AppCompatActivity {
         binding = ActivityGameResultBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout, null, null, true);
+        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout);
 
         int score = getIntent().getIntExtra(EXTRA_SCORE, 0);
         boolean isBangla = getIntent().getBooleanExtra(EXTRA_IS_BANGLA, false);
 
-        boolean isNewBest = LearningRepository.saveHighScoreIfBetter(this, isBangla, score);
+        binding.tvCorrection.setText(getIntent().getStringExtra("correction"));
+        boolean isNewBest = savedInstanceState == null
+                ? LearningRepository.saveHighScoreIfBetter(this, isBangla, score)
+                : savedInstanceState.getBoolean("newBest");
         int bestScore = LearningRepository.getHighScore(this, isBangla);
 
         binding.tvHeadline.setText(isBangla ? R.string.result_game_over_bn : R.string.result_game_over_en);
@@ -76,5 +80,11 @@ public class GameResultActivity extends AppCompatActivity {
         });
 
         binding.btnQuizMenu.setOnClickListener(v -> finish());
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putBoolean("newBest", binding.tvNewBestBadge.getVisibility() == View.VISIBLE);
     }
 }

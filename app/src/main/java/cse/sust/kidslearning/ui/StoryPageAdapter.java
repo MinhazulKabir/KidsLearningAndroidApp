@@ -11,6 +11,7 @@ import java.util.List;
 import cse.sust.kidslearning.databinding.ItemStoryPageBinding;
 import cse.sust.kidslearning.model.StoryPage;
 import cse.sust.kidslearning.util.FontHelper;
+import cse.sust.kidslearning.util.Illustrations;
 
 /**
  * ViewPager2 adapter displaying each illustrated page of a short story.
@@ -55,7 +56,7 @@ public class StoryPageAdapter extends RecyclerView.Adapter<StoryPageAdapter.Page
 
         void bind(@NonNull StoryPage page) {
             binding.tvPartBadge.setText(page.getPartLabel());
-            binding.ivStoryImage.setImageResource(page.getImageRes());
+            Illustrations.show(binding.ivStoryImage, page.getImageRes());
             FontHelper.applyBanglaFont(binding.tvPartBadge);
         }
     }

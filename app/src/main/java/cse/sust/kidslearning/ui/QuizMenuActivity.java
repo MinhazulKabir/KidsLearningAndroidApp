@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import cse.sust.kidslearning.R;
 import cse.sust.kidslearning.data.LearningRepository;
 import cse.sust.kidslearning.databinding.ActivityQuizMenuBinding;
-import cse.sust.kidslearning.util.FontHelper;
 import cse.sust.kidslearning.util.WindowInsetsHelper;
 
 /**
@@ -23,14 +22,12 @@ public class QuizMenuActivity extends AppCompatActivity {
         binding = ActivityQuizMenuBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout, binding.headerContainer, null);
-        FontHelper.applyBanglaFont(
-                binding.tvBanglaQuizTitle,
-                binding.tvBanglaQuizDesc,
-                binding.tvBanglaBest
-        );
+        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout);
 
         binding.btnBack.setOnClickListener(v -> finish());
+
+        binding.cardPicture.setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, PictureQuizActivity.class)));
 
         binding.cardBanglaQuiz.setOnClickListener(v ->
                 startActivity(WordCatchGameActivity.createIntent(this, true)));

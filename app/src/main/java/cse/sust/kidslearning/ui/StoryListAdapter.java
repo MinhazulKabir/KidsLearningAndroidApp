@@ -13,6 +13,7 @@ import cse.sust.kidslearning.R;
 import cse.sust.kidslearning.databinding.ItemStoryCardBinding;
 import cse.sust.kidslearning.model.Story;
 import cse.sust.kidslearning.util.FontHelper;
+import cse.sust.kidslearning.util.Illustrations;
 
 /**
  * RecyclerView adapter rendering illustrated gradient cards for all short stories.
@@ -64,13 +65,13 @@ public class StoryListAdapter extends RecyclerView.Adapter<StoryListAdapter.Stor
         void bind(@NonNull Story story) {
             Context context = binding.getRoot().getContext();
             binding.cardGradientBg.setBackgroundResource(story.getGradientRes());
-            binding.ivStoryCover.setImageResource(story.getCoverImageRes());
+            Illustrations.show(binding.ivStoryCover, story.getCoverImageRes());
             binding.tvStoryTitle.setText(story.getTitleBangla());
             binding.tvStoryEnglishTitle.setText(story.getTitleEnglish());
             binding.tvStoryMeta.setText(
                     context.getString(R.string.story_pages_format, story.getPages().size())
             );
-            FontHelper.applyBanglaFont(binding.tvStoryTitle, binding.tvStoryMeta);
+            FontHelper.applyBanglaFont(binding.tvStoryTitle);
             binding.storyCard.setOnClickListener(v -> listener.onStorySelected(story));
         }
     }

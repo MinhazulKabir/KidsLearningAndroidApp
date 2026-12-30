@@ -1,80 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kids Learning</string>
-    <string name="home_greeting">Fun Learning World</string>
-    <string name="home_subtitle">Explore alphabets, numbers, stories &amp; games</string>
+    <string name="home_greeting">Let’s explore!</string>
+    <string name="home_subtitle">What shall we learn today?</string>
 
     <!-- Home Categories -->
     <string name="menu_alphabet">Alphabet</string>
-    <string name="menu_alphabet_sub">বাংলা ও English</string>
+    <string name="menu_alphabet_sub">বাংলা • English</string>
     <string name="menu_numbers">Numbers</string>
     <string name="menu_numbers_sub">1 – 10 Counting</string>
     <string name="menu_stories">Stories</string>
     <string name="menu_stories_sub">5 Audio Tales</string>
     <string name="menu_quiz">Quiz Games</string>
-    <string name="menu_quiz_sub">Word Catcher</string>
+    <string name="menu_quiz_sub">Words &amp; pictures</string>
 
     <!-- Alphabet Hub -->
     <string name="title_alphabet_hub">Alphabet Learning</string>
     <string name="subtitle_alphabet_hub">Choose a script to start learning</string>
     <string name="card_english_az">English Alphabet</string>
     <string name="card_english_az_sub">A to Z • 26 Letters</string>
-    <string name="card_bangla_vowels">বাংলা স্বরবর্ণ</string>
-    <string name="card_bangla_vowels_sub">অ থেকে ঔ • ১১টি বর্ণ</string>
-    <string name="card_bangla_consonants">বাংলা ব্যঞ্জনবর্ণ</string>
-    <string name="card_bangla_consonants_sub">ক থেকে ঁ • ৩৯টি বর্ণ</string>
+    <string name="card_bangla_vowels" translatable="false">বাংলা স্বরবর্ণ</string>
+    <string name="card_bangla_vowels_sub" translatable="false">অ থেকে ঔ • ১১টি বর্ণ</string>
+    <string name="card_bangla_consonants" translatable="false">বাংলা ব্যঞ্জনবর্ণ</string>
+    <string name="card_bangla_consonants_sub" translatable="false">ক থেকে ঁ • ৩৯টি বর্ণ</string>
 
     <!-- Learning Pager -->
     <string name="title_english_alphabet">English Alphabet</string>
-    <string name="title_bangla_vowels">বাংলা স্বরবর্ণ</string>
-    <string name="title_bangla_consonants">বাংলা ব্যঞ্জনবর্ণ</string>
+    <string name="title_bangla_vowels" translatable="false">বাংলা স্বরবর্ণ</string>
+    <string name="title_bangla_consonants" translatable="false">বাংলা ব্যঞ্জনবর্ণ</string>
     <string name="title_numbers">Numbers • সংখ্যা</string>
-    <string name="action_listen">Listen</string>
     <string name="action_previous">Previous</string>
     <string name="action_next">Next</string>
-    <string name="progress_format">%1$d / %2$d</string>
+    <string name="progress_format" translatable="false">%1$d / %2$d</string>
 
     <!-- Stories -->
     <string name="title_stories">Short Stories • গল্প</string>
     <string name="subtitle_stories">Listen &amp; read fun moral stories in Bangla</string>
-    <string name="story_pages_format">%1$dটি অংশ • অডিওসহ</string>
-    <string name="story_tap_audio">অডিও শুনতে প্লে বাটনে ট্যাপ করুন</string>
-    <string name="story_playing">অডিও চলছে…</string>
-    <string name="story_paused">বিরতি দেওয়া হয়েছে</string>
+    <string name="story_pages_format">Audio · Parts: %1$d</string>
+    <string name="story_tap_audio">Tap play to listen</string>
+    <string name="story_playing">Playing…</string>
+    <string name="story_paused">Paused</string>
 
     <!-- Quiz Hub -->
-    <string name="title_quiz_hub">Word Catcher Quiz</string>
-    <string name="subtitle_quiz_hub">Catch correctly spelled words &amp; beat your best score!</string>
+    <string name="title_quiz_hub">Quiz Games</string>
+    <string name="subtitle_quiz_hub">Choose a game and try for a new best!</string>
     <string name="quiz_english_title">English Word Game</string>
     <string name="quiz_english_desc">Catch right English words, dodge misspelled ones</string>
-    <string name="quiz_bangla_title">বাংলা শব্দ খেলা</string>
-    <string name="quiz_bangla_desc">সঠিক বাংলা বানান ধরো, ভুল বানান এড়িয়ে চলো</string>
-    <string name="best_score_en">Best Score: %1$d</string>
-    <string name="best_score_bn">সর্বোচ্চ স্কোর: %1$d</string>
+    <string name="quiz_bangla_title" translatable="false">বাংলা শব্দ খেলা</string>
+    <string name="quiz_bangla_desc" translatable="false">সঠিক বাংলা বানান ধরো, ভুল বানান এড়িয়ে চলো</string>
+    <string name="best_score_en" translatable="false">Best Score: %1$d</string>
+    <string name="best_score_bn" translatable="false">সর্বোচ্চ স্কোর: %1$d</string>
 
     <!-- Word Catch Game -->
-    <string name="game_score_en">Score: %1$d</string>
-    <string name="game_score_bn">স্কোর: %1$d</string>
-    <string name="game_title_en">Alphabet Quiz</string>
-    <string name="game_title_bn">বাংলা অক্ষর খেলা</string>
-    <string name="game_guide_en">Hold screen to fly up, release to drop down.\nCatch correctly spelled words (+10 / +15).\nAvoid wrong spellings!</string>
-    <string name="game_guide_bn">উপরে উঠতে স্ক্রিন ধরে রাখো, নিচে নামতে ছেড়ে দাও।\nসঠিক বানানের শব্দ ধরলে +১০ / +১৫ পয়েন্ট।\nভুল বানান ধরলে খেলা শেষ!</string>
-    <string name="game_start_en">Start Playing</string>
-    <string name="game_start_bn">খেলা শুরু করুন</string>
-    <string name="game_hint_hold_en">Hold to fly up • Release to go down</string>
-    <string name="game_hint_hold_bn">উপরে উঠতে ধরে রাখো • নিচে নামতে ছেড়ে দাও</string>
+    <string name="game_score_en" translatable="false">Score: %1$d</string>
+    <string name="game_score_bn" translatable="false">স্কোর: %1$d</string>
+    <string name="game_title_en" translatable="false">Word Catcher</string>
+    <string name="game_title_bn" translatable="false">বাংলা শব্দ খেলা</string>
+    <string name="game_guide_en" translatable="false">Hold screen to fly up, release to drop down.\nCatch correctly spelled words (+10 / +15).\nAvoid wrong spellings!</string>
+    <string name="game_guide_bn" translatable="false">উপরে উঠতে স্ক্রিন ধরে রাখো, নিচে নামতে ছেড়ে দাও।\nসঠিক বানানের শব্দ ধরলে +১০ / +১৫ পয়েন্ট।\nভুল বানান ধরলে খেলা শেষ!</string>
+    <string name="game_start_en" translatable="false">Start Playing</string>
+    <string name="game_start_bn" translatable="false">খেলা শুরু করো</string>
+    <string name="game_hint_hold_en" translatable="false">Hold to fly up • Release to go down</string>
+    <string name="game_hint_hold_bn" translatable="false">উপরে উঠতে ধরে রাখো • নিচে নামতে ছেড়ে দাও</string>
 
     <!-- Game Result -->
-    <string name="result_game_over_en">Great Effort!</string>
-    <string name="result_game_over_bn">দারুণ খেলেছো!</string>
-    <string name="result_your_score_en">Your Score</string>
-    <string name="result_your_score_bn">তোমার স্কোর</string>
-    <string name="result_new_best_en">New High Score!</string>
-    <string name="result_new_best_bn">নতুন সর্বোচ্চ স্কোর!</string>
-    <string name="result_play_again_en">Play Again</string>
-    <string name="result_play_again_bn">আবার খেলুন</string>
-    <string name="result_back_menu_en">Quiz Menu</string>
-    <string name="result_back_menu_bn">কুইজ মেনু</string>
+    <string name="result_game_over_en" translatable="false">Great Effort!</string>
+    <string name="result_game_over_bn" translatable="false">দারুণ খেলেছো!</string>
+    <string name="result_your_score_en" translatable="false">Your Score</string>
+    <string name="result_your_score_bn" translatable="false">তোমার স্কোর</string>
+    <string name="result_new_best_en" translatable="false">New High Score!</string>
+    <string name="result_new_best_bn" translatable="false">নতুন সর্বোচ্চ স্কোর!</string>
+    <string name="result_play_again_en" translatable="false">Play Again</string>
+    <string name="result_play_again_bn" translatable="false">আবার খেলো</string>
+    <string name="result_back_menu_en" translatable="false">Quiz Menu</string>
+    <string name="result_back_menu_bn" translatable="false">কুইজ মেনু</string>
 
     <!-- Content Descriptions -->
     <string name="cd_back">Go back</string>
@@ -82,4 +81,34 @@
     <string name="cd_speak">Pronounce word</string>
     <string name="cd_character">Player character</string>
     <string name="cd_illustration">Learning illustration</string>
+    <string name="switch_language">বাংলা</string>
+    <string name="favorites">Starred cards</string>
+    <string name="favorite_add">Star this card</string>
+    <string name="favorite_remove">Remove from starred cards</string>
+    <string name="favorites_empty">Tap the star on a learning card to save it here.</string>
+    <string name="cards_seen">Cards explored · %1$d / %2$d</string>
+    <string name="continue_card">Continue · %1$s</string>
+    <string name="first_card">Start with A to Z</string>
+    <string name="quiz_picture_title">Picture quiz</string>
+    <string name="quiz_picture_desc">Find the matching word in five rounds.</string>
+    <string name="picture_prompt">Which word matches?</string>
+    <string name="picture_correct">Great job!</string>
+    <string name="picture_answer">Answer · %1$s</string>
+    <string name="picture_score">Correct · %1$d / %2$d</string>
+    <string name="again">Play again</string>
+    <string name="choose_set">Pick a set</string>
+    <string name="story_auto">Play all</string>
+    <string name="audio_error">Audio unavailable</string>
+    <string name="voice_error">Check the speech voice for this language.</string>
+    <string name="pause_game">Pause game</string>
+    <string name="resume_game">Resume</string>
+    <string name="mute">Mute game sounds</string>
+    <string name="unmute">Turn on game sounds</string>
+    <string name="correction">%1$s → %2$s</string>
+    <string name="badge_bangla_vowels" translatable="false">অ</string>
+    <string name="badge_bangla_consonants" translatable="false">ক</string>
+    <string name="badge_english_az" translatable="false">Aa</string>
+    <string name="badge_picture" translatable="false">?</string>
+    <string name="badge_bangla" translatable="false">অ</string>
+    <string name="badge_english" translatable="false">Aa</string>
 </resources>

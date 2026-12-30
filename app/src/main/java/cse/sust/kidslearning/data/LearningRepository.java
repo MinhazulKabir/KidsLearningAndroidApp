@@ -102,7 +102,7 @@ public final class LearningRepository {
             new LearningItem("ভ", "ভালুক", null, R.drawable.valuk, "ভালুক"),
             new LearningItem("ম", "মাছ", null, R.drawable.fish2, "মাছ"),
             new LearningItem("য", "যমজ", null, R.drawable.jomoj, "যমজ"),
-            new LearningItem("র", "রানী", null, R.drawable.queen, "রানী"),
+            new LearningItem("র", "রানি", null, R.drawable.queen, "রানি"),
             new LearningItem("ল", "লাটিম", null, R.drawable.latim, "লাটিম"),
             new LearningItem("শ", "শাকসবজি", null, R.drawable.vegetables, "শাকসবজি"),
             new LearningItem("ষ", "ষাঁড়", null, R.drawable.shar, "ষাঁড়"),
@@ -207,9 +207,9 @@ public final class LearningRepository {
     };
 
     private static final String[] ENGLISH_WRONG_WORDS = {
-            "Apel", "Boll", "Caal", "Dol", "Elifant", "Fis",
-            "Garl", "Hors", "Is-creame", "Jaket", "Kait", "Laion",
-            "Mun", "Nars", "Orengs", "Pennn", "Quin", "Raaat",
+            "Apel", "Balll", "Caal", "Dolll", "Elifant", "Fis",
+            "Garl", "Horsse", "Is-creame", "Jaket", "Kait", "Laion",
+            "Moonee", "Nars", "Orengs", "Pennn", "Queeen", "Raaat",
             "Staaar", "Trei", "Umbrela", "Vegitebols", "Windous", "X-re",
             "Yi-yi", "Zibra"
     };
@@ -218,14 +218,14 @@ public final class LearningRepository {
             "অজগর", "আম", "ইঁদুর", "ঈগল", "উট", "ঊষা", "ঋতু", "একতারা", "ঐরাবত", "ওজন", "ঔষধ",
             "কলম", "খাতা", "গাড়ি", "ঘোড়া", "ব্যাঙ", "চাঁদ", "ছাতা", "জানালা", "ঝাড়ু", "মিঞা", "টিয়া",
             "ঠেলা", "ডালিম", "ঢোল", "হরিণ", "তারা", "থালা", "দরজা", "ধনুক", "নৌকা", "পেঁপে", "ফল",
-            "বল", "ভালুক", "মাছ", "যমজ", "রানী", "লাটিম", "শাকসবজি", "ষাঁড়", "সিংহ", "আষাঢ়", "ময়না", "বিদ্যুৎ"
+            "বল", "ভালুক", "মাছ", "যমজ", "রানি", "লাটিম", "শাকসবজি", "ষাঁড়", "সিংহ", "আষাঢ়", "ময়না", "বিদ্যুৎ"
     };
 
     private static final String[] BANGLA_WRONG_WORDS = {
-            "অজাগর", "আমম", "ইডুর", "ঈগোল", "উত", "ঊশা", "ঋটু", "একটারা", "ঐরাবট", "ওজোন", "ঔষদ",
-            "কলোম", "খাটা", "গারি", "ঘোরা", "বাঙ", "চাঁধ", "ছাটা", "জানলা", "ঝারু", "মিআ", "টিআ",
-            "ঠ্যালা", "দালিম", "ঢোলল", "হরীন", "টারা", "থাল", "দরঝা", "ধনোক", "নৌক", "পেঁপ", "ফোল",
-            "বোল", "ভালল্লুক", "মাচ", "যমোজ", "রানই", "লাতিম", "শাকসবঝি", "ষাঁর", "সিংঘ", "আষার", "ময়োনা", "বিদদদ্যুৎ"
+            "অজাগর", "আমম", "ইডুর", "ঈগোল", "উটট", "ঊশা", "ঋটু", "একটারা", "ঐরাবট", "ওজন্ন", "ঔষদ",
+            "কলোম", "খাত্তা", "গারি", "ঘোড়ড়া", "ব্যাঙঙ", "চাঁধ", "ছাত্তা", "জানাল্লা", "ঝারু", "মিআ", "টিআ",
+            "ঠেল্লা", "দালিম", "ঢোলল", "হরীন", "টারা", "থাল্লা", "দরঝা", "ধনোক", "নৌক", "পেঁপ", "ফলল",
+            "বল্লল", "ভালল্লুক", "মাছছ", "যমোজ", "রানই", "লাতিম", "শাকসবঝি", "ষাঁড়ড়", "সিংঘ", "আষাঢ়ঢ়", "ময়োনা", "বিদদদ্যুৎ"
     };
 
     private LearningRepository() {
@@ -267,12 +267,12 @@ public final class LearningRepository {
 
     @NonNull
     public static String[] getQuizCorrectWords(boolean isBangla) {
-        return isBangla ? BANGLA_CORRECT_WORDS : ENGLISH_CORRECT_WORDS;
+        return (isBangla ? BANGLA_CORRECT_WORDS : ENGLISH_CORRECT_WORDS).clone();
     }
 
     @NonNull
     public static String[] getQuizWrongWords(boolean isBangla) {
-        return isBangla ? BANGLA_WRONG_WORDS : ENGLISH_WRONG_WORDS;
+        return (isBangla ? BANGLA_WRONG_WORDS : ENGLISH_WRONG_WORDS).clone();
     }
 
     public static int getHighScore(@NonNull Context context, boolean isBangla) {

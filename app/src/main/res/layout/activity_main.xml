@@ -1,336 +1,231 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_screen_gradient">
+    android:background="@drawable/bg_screen_gradient"
+    android:fillViewport="true">
 
-    <!-- Modern Gradient Hero Header -->
-    <LinearLayout
-        android:id="@+id/heroHeader"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_hero_gradient"
-        android:orientation="vertical"
-        android:paddingStart="24dp"
-        android:paddingTop="24dp"
-        android:paddingEnd="24dp"
-        android:paddingBottom="28dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_pill_translucent"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="6dp">
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            app:layout_constraintWidth_max="600dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_star"
-                app:tint="@color/badge_gold" />
-
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:text="@string/home_greeting"
-                android:textColor="@color/text_on_gradient"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+                android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/tvAppTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/app_name"
-            android:textColor="@color/text_on_gradient"
-            android:textSize="30sp"
-            android:textStyle="bold" />
+                <TextView
+                    style="@style/Label"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/app_name"
+                    android:textSize="22sp" />
 
-        <TextView
-            android:id="@+id/tvAppSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/home_subtitle"
-            android:textColor="@color/text_on_gradient_muted"
-            android:textSize="14sp" />
-    </LinearLayout>
+                <TextView
+                    android:id="@+id/btnLanguage"
+                    style="@style/GlassAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/switch_language" />
 
-    <!-- Responsive Scrollable 2x2 Gradient Grid -->
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:fillViewport="true"
-        android:paddingStart="@dimen/screen_padding"
-        android:paddingTop="20dp"
-        android:paddingEnd="@dimen/screen_padding"
-        android:paddingBottom="24dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/heroHeader">
+                <ImageButton
+                    android:id="@+id/btnFavorites"
+                    style="@style/BubbleButton"
+                    android:layout_marginStart="10dp"
+                    android:contentDescription="@string/favorites"
+                    android:src="@drawable/ic_star"
+                    app:tint="#BB5900" />
+            </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width">
+                android:gravity="center_vertical"
+                android:paddingVertical="6dp">
 
-                <!-- Card 1: Alphabet -->
-                <com.google.android.material.card.MaterialCardView
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Label"
+                        android:text="@string/home_greeting"
+                        android:textSize="30sp"
+                        android:letterSpacing="-0.025" />
+
+                    <TextView
+                        style="@style/Detail"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/home_subtitle"
+                        android:textSize="17sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="128dp"
+                    android:layout_height="122dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/explorer" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:baselineAligned="false"
+                android:clipChildren="false">
+
+                <LinearLayout
                     android:id="@+id/cardAlphabet"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="@dimen/card_elevation"
-                    app:layout_constraintEnd_toStartOf="@id/cardNumbers"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:rippleColor="@color/glass_white_40"
-                    app:strokeWidth="0dp">
+                    style="@style/Tile"
+                    android:layout_marginEnd="7dp"
+                    android:background="@drawable/bg_grad_alphabet">
 
-                    <LinearLayout
+                    <ImageView
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_grad_alphabet"
-                        android:minHeight="172dp"
-                        android:orientation="vertical"
-                        android:padding="18dp">
+                        android:layout_height="@dimen/art_height"
+                        android:contentDescription="@null"
+                        android:src="@drawable/blocks" />
 
-                        <FrameLayout
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:background="@drawable/bg_icon_circle_translucent">
+                    <TextView style="@style/Label"
+                        android:gravity="center"
+                        android:text="@string/menu_alphabet" />
 
-                            <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_alphabet" />
-                        </FrameLayout>
+                    <TextView style="@style/Detail"
+                        android:gravity="center"
+                        android:text="@string/menu_alphabet_sub" />
+                </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/tvAlphabetTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
-                            android:text="@string/menu_alphabet"
-                            android:textColor="@color/text_on_gradient"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvAlphabetSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/menu_alphabet_sub"
-                            android:textColor="@color/text_on_gradient_muted"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Card 2: Numbers -->
-                <com.google.android.material.card.MaterialCardView
+                <LinearLayout
                     android:id="@+id/cardNumbers"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="@dimen/card_elevation"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/cardAlphabet"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:rippleColor="@color/glass_white_40"
-                    app:strokeWidth="0dp">
+                    style="@style/Tile"
+                    android:layout_marginStart="7dp"
+                    android:background="@drawable/bg_grad_numbers">
 
-                    <LinearLayout
+                    <ImageView
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_grad_numbers"
-                        android:minHeight="172dp"
-                        android:orientation="vertical"
-                        android:padding="18dp">
+                        android:layout_height="@dimen/art_height"
+                        android:contentDescription="@null"
+                        android:src="@drawable/abacus" />
 
-                        <FrameLayout
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:background="@drawable/bg_icon_circle_translucent">
+                    <TextView style="@style/Label"
+                        android:gravity="center"
+                        android:text="@string/menu_numbers" />
 
-                            <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_numbers" />
-                        </FrameLayout>
+                    <TextView style="@style/Detail"
+                        android:gravity="center"
+                        android:text="@string/menu_numbers_sub" />
+                </LinearLayout>
+            </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/tvNumbersTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
-                            android:text="@string/menu_numbers"
-                            android:textColor="@color/text_on_gradient"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:baselineAligned="false"
+                android:clipChildren="false">
 
-                        <TextView
-                            android:id="@+id/tvNumbersSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/menu_numbers_sub"
-                            android:textColor="@color/text_on_gradient_muted"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Card 3: Stories -->
-                <com.google.android.material.card.MaterialCardView
+                <LinearLayout
                     android:id="@+id/cardStories"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="@dimen/card_elevation"
-                    app:layout_constraintEnd_toStartOf="@id/cardQuiz"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/cardAlphabet"
-                    app:rippleColor="@color/glass_white_40"
-                    app:strokeWidth="0dp">
+                    style="@style/Tile"
+                    android:layout_marginEnd="7dp"
+                    android:background="@drawable/bg_grad_stories">
 
-                    <LinearLayout
+                    <ImageView
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_grad_stories"
-                        android:minHeight="172dp"
-                        android:orientation="vertical"
-                        android:padding="18dp">
+                        android:layout_height="@dimen/art_height"
+                        android:contentDescription="@null"
+                        android:src="@drawable/storybook" />
 
-                        <FrameLayout
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:background="@drawable/bg_icon_circle_translucent">
+                    <TextView style="@style/Label"
+                        android:gravity="center"
+                        android:text="@string/menu_stories" />
 
-                            <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_story" />
-                        </FrameLayout>
+                    <TextView style="@style/Detail"
+                        android:gravity="center"
+                        android:text="@string/menu_stories_sub" />
+                </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/tvStoriesTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
-                            android:text="@string/menu_stories"
-                            android:textColor="@color/text_on_gradient"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvStoriesSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/menu_stories_sub"
-                            android:textColor="@color/text_on_gradient_muted"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Card 4: Quiz Games -->
-                <com.google.android.material.card.MaterialCardView
+                <LinearLayout
                     android:id="@+id/cardQuiz"
+                    style="@style/Tile"
+                    android:layout_marginStart="7dp"
+                    android:background="@drawable/bg_grad_quiz">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/art_height"
+                        android:contentDescription="@null"
+                        android:src="@drawable/gamepad" />
+
+                    <TextView style="@style/Label"
+                        android:gravity="center"
+                        android:text="@string/menu_quiz" />
+
+                    <TextView style="@style/Detail"
+                        android:gravity="center"
+                        android:text="@string/menu_quiz_sub" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnContinue"
+                style="@style/MenuRow"
+                android:layout_marginTop="0dp">
+
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_play_fab_gradient"
+                    android:contentDescription="@null"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_play" />
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="@dimen/card_elevation"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/cardStories"
-                    app:layout_constraintTop_toBottomOf="@id/cardNumbers"
-                    app:rippleColor="@color/glass_white_40"
-                    app:strokeWidth="0dp">
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/tvContinue"
+                        style="@style/Label"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/tvProgress"
+                        style="@style/Detail" />
+
+                    <ProgressBar
+                        android:id="@+id/progress"
+                        style="?android:attr/progressBarStyleHorizontal"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_grad_quiz"
-                        android:minHeight="172dp"
-                        android:orientation="vertical"
-                        android:padding="18dp">
-
-                        <FrameLayout
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:background="@drawable/bg_icon_circle_translucent">
-
-                            <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_quiz" />
-                        </FrameLayout>
-
-                        <TextView
-                            android:id="@+id/tvQuizTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
-                            android:text="@string/menu_quiz"
-                            android:textColor="@color/text_on_gradient"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvQuizSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/menu_quiz_sub"
-                            android:textColor="@color/text_on_gradient_muted"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.core.widget.NestedScrollView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+                        android:layout_height="8dp"
+                        android:layout_marginTop="4dp"
+                        android:progressTint="@color/primary" />
+                </LinearLayout>
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_next"
+                    app:tint="@color/primary_dark" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

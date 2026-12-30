@@ -10,7 +10,9 @@
     app:cardCornerRadius="@dimen/card_corner_radius"
     app:cardElevation="@dimen/card_elevation"
     app:rippleColor="@color/glass_white_40"
-    app:strokeWidth="0dp">
+    app:cardBackgroundColor="#40FFFFFF"
+    app:strokeColor="#FFFFFF"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:id="@+id/cardGradientBg"
@@ -49,7 +51,7 @@
                 android:id="@+id/tvStoryTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_on_gradient"
+                android:textColor="@color/text_primary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -58,8 +60,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="@color/text_on_gradient_muted"
-                android:textSize="13sp" />
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
 
             <TextView
                 android:id="@+id/tvStoryMeta"
@@ -71,8 +73,8 @@
                 android:paddingTop="3dp"
                 android:paddingEnd="10dp"
                 android:paddingBottom="3dp"
-                android:textColor="@color/text_on_gradient"
-                android:textSize="12sp"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -86,7 +88,8 @@
                 android:layout_height="22dp"
                 android:layout_gravity="center"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_play" />
+                android:src="@drawable/ic_play"
+                app:tint="@color/primary_dark" />
         </FrameLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

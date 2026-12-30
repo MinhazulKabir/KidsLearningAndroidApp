@@ -17,7 +17,7 @@ import cse.sust.kidslearning.data.LearningRepository;
 import cse.sust.kidslearning.data.LearningRepository.Category;
 import cse.sust.kidslearning.databinding.ActivityLearningPagerBinding;
 import cse.sust.kidslearning.model.LearningItem;
-import cse.sust.kidslearning.util.FontHelper;
+import cse.sust.kidslearning.data.StudyProgress;
 import cse.sust.kidslearning.util.SpeechHelper;
 import cse.sust.kidslearning.util.WindowInsetsHelper;
 
@@ -26,6 +26,10 @@ import cse.sust.kidslearning.util.WindowInsetsHelper;
  * Bangla Consonants, and Numbers 1-10 with swipe, tab navigation, and tap-to-speak audio.
  */
 public class LearningPagerActivity extends AppCompatActivity {
+
+    static final String EXTRA_PAGE = "page";
+    private StudyProgress progress;
+    private Category category;
 
     private static final String EXTRA_CATEGORY = "extra_category";
 
@@ -46,14 +50,10 @@ public class LearningPagerActivity extends AppCompatActivity {
         binding = ActivityLearningPagerBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        WindowInsetsHelper.setupEdgeToEdge(
-                this,
-                binding.rootLayout,
-                binding.headerContainer,
-                binding.bottomControls
-        );
+        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout);
 
-        Category category = parseCategory(getIntent().getStringExtra(EXTRA_CATEGORY));
+        progress = new StudyProgress(this);
+        category = parseCategory(getIntent().getStringExtra(EXTRA_CATEGORY));
         boolean isBanglaScript = category == Category.BANGLA_VOWELS
                 || category == Category.BANGLA_CONSONANTS;
 
@@ -94,7 +94,7 @@ public class LearningPagerActivity extends AppCompatActivity {
                 break;
         }
         binding.tvTitle.setText(titleRes);
-        FontHelper.applyBanglaFont(binding.tvTitle);
+
         binding.btnBack.setOnClickListener(v -> finish());
     }
 
@@ -127,7 +127,13 @@ public class LearningPagerActivity extends AppCompatActivity {
             }
         });
 
-        updatePageState(0);
+        int page = getIntent().getIntExtra(EXTRA_PAGE, 0);
+        if (page >= 0 && page < items.size()) binding.viewPager.setCurrentItem(page, false);
+        binding.btnStar.setOnClickListener(v -> {
+            StudyProgress.Card card = new StudyProgress.Card(category, binding.viewPager.getCurrentItem());
+            progress.toggleStar(card);
+            renderStar(card);
+        });
     }
 
     private void setupNavigationControls() {
@@ -153,7 +159,18 @@ public class LearningPagerActivity extends AppCompatActivity {
         });
     }
 
+    private void renderStar(StudyProgress.Card card) {
+        boolean selected = progress.isStarred(card);
+        binding.btnStar.setImageResource(selected ? R.drawable.ic_star : R.drawable.ic_star_outline);
+        binding.btnStar.setContentDescription(getString(selected
+                ? R.string.favorite_remove : R.string.favorite_add));
+    }
+
     private void updatePageState(int position) {
+        speechHelper.stop();
+        StudyProgress.Card card = new StudyProgress.Card(category, position);
+        progress.visit(card);
+        renderStar(card);
         binding.tvProgress.setText(getString(R.string.progress_format, position + 1, items.size()));
         binding.btnPrevious.setEnabled(position > 0);
         binding.btnPrevious.setAlpha(position > 0 ? 1.0f : 0.45f);

@@ -4,14 +4,14 @@
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_game_sky">
+    android:background="@drawable/bg_screen_gradient">
 
     <!-- Top Score HUD -->
     <LinearLayout
         android:id="@+id/gameHud"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_hero_gradient"
+        android:background="@android:color/transparent"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
@@ -26,9 +26,10 @@
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_pill_translucent"
             android:contentDescription="@string/cd_back"
-            android:src="@drawable/ic_back" />
+            android:src="@drawable/ic_back"
+            app:tint="@color/text_primary" />
 
         <TextView
             android:id="@+id/tvScore"
@@ -36,22 +37,36 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:textColor="@color/text_on_gradient"
-            android:textSize="22sp"
+            android:textColor="@color/text_primary"
+            android:textSize="19sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvBestScore"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_pill_translucent"
-            android:paddingStart="14dp"
+            android:paddingStart="6dp"
             android:paddingTop="6dp"
-            android:paddingEnd="14dp"
+            android:paddingEnd="6dp"
             android:paddingBottom="6dp"
-            android:textColor="@color/text_on_gradient"
-            android:textSize="13sp"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
             android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnSound"
+            style="@style/BubbleButton"
+            android:contentDescription="@string/mute"
+            android:src="@drawable/ic_volume" />
+
+        <ImageButton
+            android:id="@+id/btnPauseGame"
+            style="@style/BubbleButton"
+            android:contentDescription="@string/pause_game"
+            android:src="@drawable/ic_pause"
+            android:visibility="gone" />
     </LinearLayout>
 
     <!-- Playable Arena -->
@@ -74,7 +89,7 @@
             android:layout_marginStart="14dp"
             android:contentDescription="@string/cd_character"
             android:scaleType="fitCenter"
-            android:src="@drawable/box" />
+            android:src="@drawable/explorer" />
 
         <!-- Three Uniformly Styled Floating Word Pills (Kids read spelling, not color!) -->
         <TextView
@@ -88,7 +103,7 @@
             android:paddingEnd="18dp"
             android:paddingBottom="10dp"
             android:textColor="@color/text_primary"
-            android:textSize="22sp"
+            android:textSize="19sp"
             android:textStyle="bold"
             android:visibility="invisible" />
 
@@ -103,7 +118,7 @@
             android:paddingEnd="18dp"
             android:paddingBottom="10dp"
             android:textColor="@color/text_primary"
-            android:textSize="22sp"
+            android:textSize="19sp"
             android:textStyle="bold"
             android:visibility="invisible" />
 
@@ -118,7 +133,7 @@
             android:paddingEnd="18dp"
             android:paddingBottom="10dp"
             android:textColor="@color/text_primary"
-            android:textSize="22sp"
+            android:textSize="19sp"
             android:textStyle="bold"
             android:visibility="invisible" />
 
@@ -135,7 +150,7 @@
             android:paddingEnd="16dp"
             android:paddingBottom="6dp"
             android:textColor="@color/primary_dark"
-            android:textSize="13sp"
+            android:textSize="15sp"
             android:textStyle="bold"
             android:visibility="gone" />
 
@@ -144,6 +159,7 @@
             android:id="@+id/startOverlay"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:elevation="6dp"
             android:background="@color/overlay_scrim"
             android:fillViewport="true">
 
@@ -155,7 +171,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/surface_white"
+                    app:cardBackgroundColor="#BCFFFFFF"
                     app:cardCornerRadius="28dp"
                     app:cardElevation="10dp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -177,7 +193,7 @@
                             android:layout_height="76dp"
                             android:contentDescription="@null"
                             android:scaleType="fitCenter"
-                            android:src="@drawable/box" />
+                            android:src="@drawable/explorer" />
 
                         <TextView
                             android:id="@+id/tvStartTitle"

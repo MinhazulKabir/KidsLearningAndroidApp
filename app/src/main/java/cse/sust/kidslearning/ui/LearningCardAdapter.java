@@ -12,6 +12,7 @@ import java.util.List;
 import cse.sust.kidslearning.databinding.ItemLearningCardBinding;
 import cse.sust.kidslearning.model.LearningItem;
 import cse.sust.kidslearning.util.FontHelper;
+import cse.sust.kidslearning.util.Illustrations;
 
 /**
  * Reusable ViewPager2 adapter displaying alphabet and number flashcards.
@@ -68,7 +69,7 @@ public class LearningCardAdapter extends RecyclerView.Adapter<LearningCardAdapte
 
         void bind(@NonNull LearningItem item) {
             binding.tvSymbol.setText(item.getSymbol());
-            binding.ivIllustration.setImageResource(item.getImageRes());
+            Illustrations.show(binding.ivIllustration, item.getImageRes());
             binding.tvWord.setText(item.getWord());
 
             if (applyBanglaFontToWord) {
@@ -83,7 +84,7 @@ public class LearningCardAdapter extends RecyclerView.Adapter<LearningCardAdapte
                 binding.tvSubtitle.setVisibility(View.GONE);
             }
 
-            binding.flashCard.setOnClickListener(v -> listener.onCardClick(item));
+            binding.cardContent.setOnClickListener(v -> listener.onCardClick(item));
         }
     }
 }

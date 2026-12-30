@@ -6,7 +6,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import cse.sust.kidslearning.data.LearningRepository.Category;
 import cse.sust.kidslearning.databinding.ActivityAlphabetMenuBinding;
-import cse.sust.kidslearning.util.FontHelper;
 import cse.sust.kidslearning.util.WindowInsetsHelper;
 
 /**
@@ -22,15 +21,7 @@ public class AlphabetMenuActivity extends AppCompatActivity {
         binding = ActivityAlphabetMenuBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout, binding.headerContainer, null);
-        FontHelper.applyBanglaFont(
-                binding.tvVowelBadge,
-                binding.tvBanglaVowelsTitle,
-                binding.tvBanglaVowelsSub,
-                binding.tvConsonantBadge,
-                binding.tvBanglaConsonantsTitle,
-                binding.tvBanglaConsonantsSub
-        );
+        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout);
 
         binding.btnBack.setOnClickListener(v -> finish());
 

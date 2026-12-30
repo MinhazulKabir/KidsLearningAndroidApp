@@ -4,7 +4,7 @@
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_grad_result"
+    android:background="@drawable/bg_screen_gradient"
     android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -15,7 +15,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/surface_white"
+            app:cardBackgroundColor="#BCFFFFFF"
             app:cardCornerRadius="30dp"
             app:cardElevation="12dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -39,7 +39,7 @@
 
                     <ImageView
                         android:layout_width="44dp"
-                        android:layout_height="44dp"
+                        android:layout_height="48dp"
                         android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_trophy"
@@ -67,9 +67,15 @@
                     android:paddingEnd="14dp"
                     android:paddingBottom="5dp"
                     android:textColor="@color/text_primary"
-                    android:textSize="13sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvCorrection"
+                    style="@style/Label"
+                    android:gravity="center"
+                    android:layout_marginTop="12dp" />
 
                 <TextView
                     android:id="@+id/tvScoreCaption"

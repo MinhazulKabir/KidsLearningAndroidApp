@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">কিডস লার্নিং</string>
-    <string name="home_greeting">আনন্দের শেখার জগৎ</string>
-    <string name="home_subtitle">বর্ণমালা, সংখ্যা, গল্প ও মজার কুইজ</string>
+    <string name="home_greeting">চলো শিখি!</string>
+    <string name="home_subtitle">আজ কী শিখবে?</string>
 
     <!-- Home Categories -->
     <string name="menu_alphabet">বর্ণমালা</string>
-    <string name="menu_alphabet_sub">বাংলা ও English</string>
+    <string name="menu_alphabet_sub">বাংলা • English</string>
     <string name="menu_numbers">সংখ্যা</string>
     <string name="menu_numbers_sub">১ – ১০ গণনা</string>
     <string name="menu_stories">গল্প</string>
     <string name="menu_stories_sub">৫টি অডিও গল্প</string>
     <string name="menu_quiz">কুইজ খেলা</string>
-    <string name="menu_quiz_sub">শব্দ ধরার খেলা</string>
+    <string name="menu_quiz_sub">শব্দ ও ছবি</string>
 
     <!-- Alphabet Hub -->
     <string name="title_alphabet_hub">বর্ণমালা শিক্ষা</string>
     <string name="subtitle_alphabet_hub">পছন্দের বিভাগ বেছে নাও</string>
 
     <!-- Learning Pager -->
-    <string name="action_listen">শুনুন</string>
     <string name="action_previous">পূর্ববর্তী</string>
     <string name="action_next">পরবর্তী</string>
 
@@ -29,5 +28,44 @@
 
     <!-- Quiz Hub -->
     <string name="title_quiz_hub">কুইজ খেলা</string>
-    <string name="subtitle_quiz_hub">সঠিক শব্দ ধরে সর্বোচ্চ স্কোর গড়ো!</string>
+    <string name="subtitle_quiz_hub">ছবির নাম খোঁজো বা সঠিক বানান ধরো।</string>
+    <string name="switch_language">English</string>
+    <string name="favorites">প্রিয় কার্ড</string>
+    <string name="favorite_add">প্রিয় তালিকায় রাখো</string>
+    <string name="favorite_remove">প্রিয় তালিকা থেকে সরাও</string>
+    <string name="favorites_empty">কার্ডে তারাটি ছুঁলে এখানে জমা হবে।</string>
+    <string name="cards_seen">%2$dটি কার্ডের মধ্যে %1$dটি দেখেছ</string>
+    <string name="continue_card">আবার দেখো · %1$s</string>
+    <string name="first_card">A থেকে Z শেখো</string>
+    <string name="quiz_picture_title">ছবির কুইজ</string>
+    <string name="quiz_picture_desc">পাঁচটি ছবির সঠিক নাম খুঁজে নাও।</string>
+    <string name="picture_prompt">ছবিটি কোন শব্দের?</string>
+    <string name="picture_correct">দারুণ!</string>
+    <string name="picture_answer">সঠিক উত্তর · %1$s</string>
+    <string name="picture_score">%2$dটির মধ্যে %1$dটি সঠিক</string>
+    <string name="again">আবার খেলো</string>
+    <string name="choose_set">বিভাগ বেছে নাও</string>
+    <string name="story_auto">সব শোনো</string>
+    <string name="audio_error">অডিও চালানো যায়নি</string>
+    <string name="voice_error">এই ভাষার উচ্চারণের জন্য ফোনের ভয়েস সেটিংস দেখো।</string>
+    <string name="pause_game">খেলায় বিরতি</string>
+    <string name="resume_game">আবার শুরু করো</string>
+    <string name="mute">খেলার শব্দ বন্ধ করো</string>
+    <string name="unmute">খেলার শব্দ চালু করো</string>
+    <string name="correction">%1$s → %2$s</string>
+    <string name="cd_back">ফিরে যাও</string>
+    <string name="cd_play_pause">গল্প চালাও অথবা থামাও</string>
+    <string name="cd_speak">উচ্চারণ শোনো</string>
+    <string name="cd_character">খেলোয়াড়</string>
+    <string name="cd_illustration">ছবি</string>
+    <string name="title_numbers">সংখ্যা</string>
+    <string name="card_english_az">ইংরেজি বর্ণমালা</string>
+    <string name="card_english_az_sub">A থেকে Z • ২৬টি বর্ণ</string>
+    <string name="title_english_alphabet">ইংরেজি বর্ণমালা</string>
+    <string name="quiz_english_title">ইংরেজি শব্দ খেলা</string>
+    <string name="quiz_english_desc">সঠিক ইংরেজি বানান ধরো, ভুল বানান এড়িয়ে চলো</string>
+    <string name="story_pages_format">%1$dটি অংশ • অডিওসহ</string>
+    <string name="story_tap_audio">গল্প শুনতে প্লে চাপো</string>
+    <string name="story_playing">অডিও চলছে…</string>
+    <string name="story_paused">বিরতি দেওয়া হয়েছে</string>
 </resources>

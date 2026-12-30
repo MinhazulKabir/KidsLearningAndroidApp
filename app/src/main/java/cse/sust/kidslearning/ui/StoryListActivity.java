@@ -22,12 +22,7 @@ public class StoryListActivity extends AppCompatActivity {
         binding = ActivityStoryListBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        WindowInsetsHelper.setupEdgeToEdge(
-                this,
-                binding.rootLayout,
-                binding.headerContainer,
-                binding.rvStories
-        );
+        WindowInsetsHelper.setupEdgeToEdge(this, binding.rootLayout);
 
         binding.btnBack.setOnClickListener(v -> finish());
 
