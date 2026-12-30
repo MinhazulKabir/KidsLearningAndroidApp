@@ -49,13 +49,19 @@ public class StoryListAdapter extends RecyclerView.Adapter<StoryListAdapter.Stor
     }
 
     @Override
+    public void onViewRecycled(@NonNull StoryViewHolder holder) {
+        super.onViewRecycled(holder);
+        Illustrations.clear(holder.binding.ivStoryCover);
+    }
+
+    @Override
     public int getItemCount() {
         return stories.size();
     }
 
     final class StoryViewHolder extends RecyclerView.ViewHolder {
 
-        private final ItemStoryCardBinding binding;
+        final ItemStoryCardBinding binding;
 
         StoryViewHolder(@NonNull ItemStoryCardBinding binding) {
             super(binding.getRoot());
@@ -64,14 +70,25 @@ public class StoryListAdapter extends RecyclerView.Adapter<StoryListAdapter.Stor
 
         void bind(@NonNull Story story) {
             Context context = binding.getRoot().getContext();
+            boolean isBanglaLocale = "bn".equals(
+                    context.getResources().getConfiguration().getLocales().get(0).getLanguage());
+
             binding.cardGradientBg.setBackgroundResource(story.getGradientRes());
-            Illustrations.show(binding.ivStoryCover, story.getCoverImageRes());
-            binding.tvStoryTitle.setText(story.getTitleBangla());
-            binding.tvStoryEnglishTitle.setText(story.getTitleEnglish());
+            Illustrations.show(binding.ivStoryCover, story.getCoverImageRes(), true);
+            if (isBanglaLocale) {
+                binding.tvStoryTitle.setText(story.getTitleBangla());
+                binding.tvStoryEnglishTitle.setText(story.getTitleEnglish());
+                FontHelper.applyBanglaFont(binding.tvStoryTitle);
+                FontHelper.resetToDefaultFont(binding.tvStoryEnglishTitle);
+            } else {
+                binding.tvStoryTitle.setText(story.getTitleEnglish());
+                binding.tvStoryEnglishTitle.setText(story.getTitleBangla());
+                FontHelper.resetToDefaultFont(binding.tvStoryTitle);
+                FontHelper.applyBanglaFont(binding.tvStoryEnglishTitle);
+            }
             binding.tvStoryMeta.setText(
                     context.getString(R.string.story_pages_format, story.getPages().size())
             );
-            FontHelper.applyBanglaFont(binding.tvStoryTitle);
             binding.storyCard.setOnClickListener(v -> listener.onStorySelected(story));
         }
     }

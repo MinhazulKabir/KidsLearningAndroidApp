@@ -29,6 +29,22 @@
     <!-- Quiz Hub -->
     <string name="title_quiz_hub">কুইজ খেলা</string>
     <string name="subtitle_quiz_hub">ছবির নাম খোঁজো বা সঠিক বানান ধরো।</string>
+    <string name="best_score_format">সর্বোচ্চ স্কোর: %1$d</string>
+
+    <!-- Word Catch Game -->
+    <string name="game_score">স্কোর: %1$d</string>
+    <string name="game_guide">উপরে উঠতে স্ক্রিন ধরে রাখো, নিচে নামতে ছেড়ে দাও।\nসঠিক বানানের শব্দ ধরলে +১০ / +১৫ পয়েন্ট।\nভুল বানান ধরলে খেলা শেষ!</string>
+    <string name="game_start">খেলা শুরু করো</string>
+    <string name="game_resume">আবার শুরু করো</string>
+    <string name="game_hint_hold">উপরে উঠতে ধরে রাখো • নিচে নামতে ছেড়ে দাও</string>
+
+    <!-- Game Result -->
+    <string name="result_game_over">দারুণ খেলেছো!</string>
+    <string name="result_your_score">তোমার স্কোর</string>
+    <string name="result_new_best">নতুন সর্বোচ্চ স্কোর!</string>
+    <string name="result_play_again">আবার খেলো</string>
+    <string name="result_back_menu">কুইজ মেনু</string>
+
     <string name="switch_language">English</string>
     <string name="favorites">প্রিয় কার্ড</string>
     <string name="favorite_add">প্রিয় তালিকায় রাখো</string>
@@ -49,7 +65,6 @@
     <string name="audio_error">অডিও চালানো যায়নি</string>
     <string name="voice_error">এই ভাষার উচ্চারণের জন্য ফোনের ভয়েস সেটিংস দেখো।</string>
     <string name="pause_game">খেলায় বিরতি</string>
-    <string name="resume_game">আবার শুরু করো</string>
     <string name="mute">খেলার শব্দ বন্ধ করো</string>
     <string name="unmute">খেলার শব্দ চালু করো</string>
     <string name="correction">%1$s → %2$s</string>
@@ -68,4 +83,12 @@
     <string name="story_tap_audio">গল্প শুনতে প্লে চাপো</string>
     <string name="story_playing">অডিও চলছে…</string>
     <string name="story_paused">বিরতি দেওয়া হয়েছে</string>
+    <string name="story_part_format">অংশ %1$d</string>
+    <string name="exit_confirm_title">বের হতে চাও?</string>
+    <string name="exit_confirm_message">এই রাউন্ডের বর্তমান অগ্রগতি মুছে যাবে।</string>
+    <string name="exit_confirm_leave">বের হও</string>
+    <string name="exit_confirm_stay">থাকো</string>
+    <string name="best_score_picture">সর্বোচ্চ স্কোর: %1$d / %2$d</string>
+    <string name="cd_audio_seek">গল্পের অডিও অগ্রগতি</string>
+    <string name="cd_game_arena">খেলার জায়গা, উপরে উঠতে ধরে রাখো</string>
 </resources>

@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import cse.sust.kidslearning.data.LearningRepository.Category;
 import cse.sust.kidslearning.model.LearningItem;
@@ -14,7 +15,7 @@ public final class StudyProgress {
     private final SharedPreferences prefs;
 
     public StudyProgress(Context context) {
-        prefs = context.getSharedPreferences("study", Context.MODE_PRIVATE);
+        prefs = LearningRepository.getPreferences(context);
     }
 
     public static final class Card {
@@ -56,15 +57,27 @@ public final class StudyProgress {
 
     public Summary summary() {
         Summary result = new Summary();
-        String lastKey = prefs.getString("last", "");
+        Map<String, ?> all = prefs.getAll();
+        Object rawLast = all.get("last");
+        String lastKey = rawLast instanceof String ? (String) rawLast : "";
+
         for (Category category : Category.values()) {
-            int size = LearningRepository.getLearningItems(category).size();
+            List<LearningItem> items = LearningRepository.getLearningItems(category);
+            int size = items.size();
             result.total += size;
+            String prefix = category.name() + "/";
             for (int i = 0; i < size; i++) {
-                Card card = new Card(category, i);
-                if (prefs.contains("seen/" + card.key)) result.seen++;
-                if (isStarred(card)) result.stars.add(card);
-                if (card.key.equals(lastKey)) result.last = card;
+                String key = prefix + items.get(i).getSymbol();
+                if (all.containsKey("seen/" + key)) {
+                    result.seen++;
+                }
+                boolean starred = Boolean.TRUE.equals(all.get("star/" + key));
+                boolean isLast = key.equals(lastKey);
+                if (starred || isLast) {
+                    Card card = new Card(category, i);
+                    if (starred) result.stars.add(card);
+                    if (isLast) result.last = card;
+                }
             }
         }
         return result;

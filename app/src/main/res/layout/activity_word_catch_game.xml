@@ -24,12 +24,9 @@
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@drawable/bg_pill_translucent"
+            style="@style/BubbleButton"
             android:contentDescription="@string/cd_back"
-            android:src="@drawable/ic_back"
-            app:tint="@color/text_primary" />
+            android:src="@drawable/ic_back" />
 
         <TextView
             android:id="@+id/tvScore"
@@ -37,33 +34,39 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:textColor="@color/text_primary"
-            android:textSize="19sp"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvBestScore"
             android:layout_width="0dp"
-            android:layout_weight="1"
+            android:layout_weight="1.2"
             android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
             android:background="@drawable/bg_pill_translucent"
-            android:paddingStart="6dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="6dp"
-            android:paddingBottom="6dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="6dp"
             android:textColor="@color/text_primary"
-            android:textSize="15sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <ImageButton
             android:id="@+id/btnSound"
             style="@style/BubbleButton"
+            android:layout_marginStart="6dp"
             android:contentDescription="@string/mute"
             android:src="@drawable/ic_volume" />
 
         <ImageButton
             android:id="@+id/btnPauseGame"
             style="@style/BubbleButton"
+            android:layout_marginStart="6dp"
             android:contentDescription="@string/pause_game"
             android:src="@drawable/ic_pause"
             android:visibility="gone" />
@@ -75,6 +78,8 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipChildren="true"
+        android:contentDescription="@string/cd_game_arena"
+        android:focusable="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

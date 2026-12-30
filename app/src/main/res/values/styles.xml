@@ -1,9 +1,9 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="GlassPanel">
         <item name="android:background">@drawable/bg_glass</item>
         <item name="android:elevation">4dp</item>
-        <item name="android:outlineSpotShadowColor">#555AA0</item>
-        <item name="android:outlineAmbientShadowColor">#636DB0</item>
+        <item name="android:outlineSpotShadowColor" tools:targetApi="p">#555AA0</item>
+        <item name="android:outlineAmbientShadowColor" tools:targetApi="p">#636DB0</item>
     </style>
 
     <style name="GlassAction" parent="GlassPanel">

@@ -1,54 +1,156 @@
 package cse.sust.kidslearning.util;
 
 import android.content.Context;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.widget.Toast;
 
+import java.lang.ref.WeakReference;
 import java.util.Locale;
 
 import cse.sust.kidslearning.R;
 
-/** Queue one tap during initialization. Never read a card in the wrong language. */
+/** Thread-safe Text-to-Speech helper with transient AudioFocus and regional Bangla fallbacks. */
 public final class SpeechHelper {
-    private final Context context;
+    private final Context appContext;
+    private final WeakReference<Context> uiContextRef;
+    private final AudioManager audioManager;
+    private final AudioFocusRequest audioFocusRequest;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private TextToSpeech tts;
     private boolean initializing = true;
     private boolean ready;
     private String pending;
 
     public SpeechHelper(Context context, boolean bangla) {
-        this.context = context.getApplicationContext();
-        tts = new TextToSpeech(this.context, status -> {
-            initializing = false;
-            if (tts == null) return;
-            if (status == TextToSpeech.SUCCESS) {
-                Locale locale = bangla ? new Locale("bn", "BD") : Locale.US;
-                ready = tts.setLanguage(locale) >= 0
-                        || tts.setLanguage(new Locale(locale.getLanguage())) >= 0;
-                if (ready) tts.setSpeechRate(0.88f);
+        this.appContext = context.getApplicationContext();
+        this.uiContextRef = new WeakReference<>(context);
+        this.audioManager = (AudioManager) this.appContext.getSystemService(Context.AUDIO_SERVICE);
+        AudioAttributes attributes = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build();
+        this.audioFocusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                .setAudioAttributes(attributes)
+                .build();
+
+        tts = new TextToSpeech(this.appContext, status -> {
+            String queued;
+            synchronized (SpeechHelper.this) {
+                initializing = false;
+                if (tts == null) {
+                    pending = null;
+                    return;
+                }
+                if (status == TextToSpeech.SUCCESS) {
+                    ready = selectLanguage(tts, bangla);
+                    if (ready) {
+                        tts.setSpeechRate(0.88f);
+                        tts.setAudioAttributes(attributes);
+                        tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                            @Override
+                            public void onStart(String utteranceId) {}
+
+                            @Override
+                            public void onDone(String utteranceId) {
+                                abandonAudioFocus();
+                            }
+
+                            @Override
+                            @Deprecated
+                            public void onError(String utteranceId) {
+                                abandonAudioFocus();
+                            }
+
+                            @Override
+                            public void onError(String utteranceId, int errorCode) {
+                                abandonAudioFocus();
+                            }
+                        });
+                    }
+                }
+                queued = pending;
+                pending = null;
             }
-            if (pending != null) speak(pending);
-            pending = null;
+            if (queued != null) {
+                mainHandler.post(() -> speak(queued));
+            }
         });
     }
 
-    public void speak(String text) {
-        if (initializing) {
-            pending = text;
-        } else if (!ready || tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "card") == TextToSpeech.ERROR) {
-            Toast.makeText(context, R.string.voice_error, Toast.LENGTH_SHORT).show();
+    private static boolean selectLanguage(TextToSpeech engine, boolean bangla) {
+        if (bangla) {
+            return isAvailable(engine.setLanguage(Locale.forLanguageTag("bn-BD")))
+                    || isAvailable(engine.setLanguage(Locale.forLanguageTag("bn-IN")))
+                    || isAvailable(engine.setLanguage(Locale.forLanguageTag("bn")));
+        }
+        return isAvailable(engine.setLanguage(Locale.US))
+                || isAvailable(engine.setLanguage(Locale.ENGLISH));
+    }
+
+    private static boolean isAvailable(int result) {
+        return result >= TextToSpeech.LANG_AVAILABLE;
+    }
+
+    private void requestAudioFocus() {
+        if (audioManager != null) {
+            audioManager.requestAudioFocus(audioFocusRequest);
         }
     }
 
-    public void stop() {
-        pending = null;
-        if (ready) tts.stop();
+    private void abandonAudioFocus() {
+        if (audioManager != null) {
+            audioManager.abandonAudioFocusRequest(audioFocusRequest);
+        }
     }
 
-    public void shutdown() {
+    private void showVoiceErrorToast() {
+        mainHandler.post(() -> {
+            Context toastContext = uiContextRef.get();
+            if (toastContext == null) {
+                toastContext = appContext;
+            }
+            Toast.makeText(toastContext, R.string.voice_error, Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    public synchronized void speak(String text) {
+        if (tts == null) return;
+        if (initializing) {
+            pending = text;
+            return;
+        }
+        if (!ready) {
+            showVoiceErrorToast();
+            return;
+        }
+        requestAudioFocus();
+        if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "card") == TextToSpeech.ERROR) {
+            abandonAudioFocus();
+            showVoiceErrorToast();
+        }
+    }
+
+    public synchronized void stop() {
+        pending = null;
+        if (ready && tts != null) {
+            tts.stop();
+        }
+        abandonAudioFocus();
+    }
+
+    public synchronized void shutdown() {
         stop();
         ready = false;
-        tts.shutdown();
-        tts = null;
+        initializing = false;
+        if (tts != null) {
+            tts.shutdown();
+            tts = null;
+        }
     }
 }

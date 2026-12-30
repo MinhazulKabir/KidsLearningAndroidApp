@@ -24,12 +24,9 @@
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@drawable/bg_pill_translucent"
+            style="@style/BubbleButton"
             android:contentDescription="@string/cd_back"
-            android:src="@drawable/ic_back"
-            app:tint="@color/text_primary" />
+            android:src="@drawable/ic_back" />
 
         <LinearLayout
             android:layout_width="0dp"

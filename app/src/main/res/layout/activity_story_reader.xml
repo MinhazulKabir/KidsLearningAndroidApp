@@ -29,12 +29,9 @@
 
             <ImageButton
                 android:id="@+id/btnBack"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_pill_translucent"
+                style="@style/BubbleButton"
                 android:contentDescription="@string/cd_back"
-                android:src="@drawable/ic_back"
-                app:tint="@color/text_primary" />
+                android:src="@drawable/ic_back" />
 
             <TextView
                 android:id="@+id/tvStoryTitle"
@@ -126,11 +123,22 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="@string/story_tap_audio"
                     android:textColor="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAudioTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="8dp"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
 
                 <CheckBox
                     android:id="@+id/autoPlay"
@@ -144,6 +152,7 @@
                 android:id="@+id/seekBarAudio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:contentDescription="@string/cd_audio_seek"
                 android:minHeight="48dp"
                 android:progressTint="@color/primary"
                 android:thumbTint="@color/secondary" />

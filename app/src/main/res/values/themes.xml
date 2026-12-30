@@ -9,8 +9,6 @@
         <item name="colorOnSecondary">@color/text_on_gradient</item>
         <item name="android:windowBackground">#C5E4FF</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <style name="TextAppearance.KidsLearning.Tab" parent="TextAppearance.Material3.TitleSmall">

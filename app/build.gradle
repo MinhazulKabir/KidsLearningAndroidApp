@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId "cse.sust.kidslearning"
-        minSdk 29
+        minSdk 26
         targetSdk 35
         resourceConfigurations += ["en", "bn"]
         versionCode 3

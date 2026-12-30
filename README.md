@@ -1,6 +1,6 @@
 # Kids Learning
 
-বাংলা ও ইংরেজিতে বর্ণ, সংখ্যা, গল্প আর বানান শেখার Android অ্যাপ। **Android 10 (API 29) বা পরবর্তী সংস্করণ** প্রয়োজন।
+বাংলা ও ইংরেজিতে বর্ণ, সংখ্যা, গল্প আর বানান শেখার Android অ্যাপ। **Android 8.0 (API 26) বা পরবর্তী সংস্করণ** প্রয়োজন।
 
 ## ব্যবহার
 
@@ -29,6 +29,6 @@ JDK 17, Android SDK Platform 35 ও Build Tools 35.0.0 প্রয়োজন�
 
 Android 10 ও 15-এর স্ক্রিন পরীক্ষা ডিফল্টভাবে চলে। Android 11, 12, 12L, 13 ও 14-সহ সব কটি সিমুলেটেড পরিবেশে পরীক্ষা করতে `./gradlew testDebugUnitTest -PallApis` চালান।
 
-প্রথমবার Gradle ও Robolectric-এর নির্ভরতা ডাউনলোড করতে ইন্টারনেট লাগে। `connectedDebugAndroidTest` চালাতে Android 10+ ডিভাইস বা এমুলেটর সংযুক্ত রাখুন।
+প্রথমবার Gradle ও Robolectric-এর নির্ভরতা ডাউনলোড করতে ইন্টারনেট লাগে। `connectedDebugAndroidTest` চালাতে Android 8.0+ ডিভাইস বা এমুলেটর সংযুক্ত রাখুন।
 
 ডিবাগ APK পাবেন `app/build/outputs/apk/debug/app-debug.apk`-এ। রিলিজ বিল্ডে R8 ও resource shrinking চালু আছে। `app/build/outputs/apk/release/`-এর APK প্রকাশের আগে নিজস্ব রিলিজ কী দিয়ে সাইন করুন।

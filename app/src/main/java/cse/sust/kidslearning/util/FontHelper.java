@@ -51,4 +51,13 @@ public final class FontHelper {
                     : Typeface.NORMAL);
         }
     }
+
+    public static void resetToDefaultFont(@NonNull TextView... views) {
+        for (TextView view : views) {
+            int style = view.getTypeface() != null && view.getTypeface().isBold()
+                    ? Typeface.BOLD
+                    : Typeface.NORMAL;
+            view.setTypeface(Typeface.SANS_SERIF, style);
+        }
+    }
 }

@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
@@ -21,6 +22,7 @@ import cse.sust.kidslearning.util.WindowInsetsHelper;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
+    private AlertDialog favoritesDialog;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -69,10 +71,25 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.favorites_empty, Toast.LENGTH_LONG).show();
             return;
         }
-        String[] labels = cards.stream().map(Card::label).toArray(String[]::new);
-        new MaterialAlertDialogBuilder(this)
+        String[] labels = new String[cards.size()];
+        for (int i = 0; i < cards.size(); i++) {
+            labels[i] = cards.get(i).label();
+        }
+        if (favoritesDialog != null && favoritesDialog.isShowing()) {
+            favoritesDialog.dismiss();
+        }
+        favoritesDialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.favorites)
                 .setItems(labels, (dialog, index) -> openCard(cards.get(index)))
                 .show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (favoritesDialog != null && favoritesDialog.isShowing()) {
+            favoritesDialog.dismiss();
+        }
+        favoritesDialog = null;
+        super.onDestroy();
     }
 }

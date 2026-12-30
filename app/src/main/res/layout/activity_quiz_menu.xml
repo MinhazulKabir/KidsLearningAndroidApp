@@ -68,6 +68,12 @@
                         android:layout_marginTop="4dp"
                         android:text="@string/quiz_picture_desc" />
 
+                    <TextView
+                        android:id="@+id/tvPictureBest"
+                        style="@style/Label"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/primary_dark"
+                        android:textSize="16sp" />
                 </LinearLayout>
 
                 <ImageView

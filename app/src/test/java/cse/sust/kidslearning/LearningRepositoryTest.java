@@ -14,6 +14,7 @@ import cse.sust.kidslearning.model.StoryPage;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -43,6 +44,20 @@ public class LearningRepositoryTest {
     }
 
     @Test
+    public void banglaConsonantsDoNotReuseHorinForHo() {
+        LearningItem murdhannoNo = null;
+        LearningItem ho = null;
+        for (LearningItem item : LearningRepository.getLearningItems(Category.BANGLA_CONSONANTS)) {
+            if ("ণ".equals(item.getSymbol())) murdhannoNo = item;
+            if ("হ".equals(item.getSymbol())) ho = item;
+        }
+        assertNotNull(murdhannoNo);
+        assertNotNull(ho);
+        assertNotEquals(murdhannoNo.getWord(), ho.getWord());
+        assertNotEquals(murdhannoNo.getImageRes(), ho.getImageRes());
+    }
+
+    @Test
     public void storiesHaveUniqueIdsAndUniqueAudioPerPage() {
         List<Story> stories = LearningRepository.getStories();
         assertEquals(5, stories.size());
@@ -63,7 +78,7 @@ public class LearningRepositoryTest {
     }
 
     @Test
-    public void quizWordBanksAreNonEmptyAndDistinct() {
+    public void quizWordBanksAreNonEmptyAndNormalized() {
         assertEquals(
                 LearningRepository.getQuizCorrectWords(false).length,
                 LearningRepository.getQuizWrongWords(false).length
@@ -73,6 +88,13 @@ public class LearningRepositoryTest {
                 LearningRepository.getQuizWrongWords(true).length
         );
         assertTrue(LearningRepository.getQuizCorrectWords(false).length >= 26);
-        assertTrue(LearningRepository.getQuizCorrectWords(true).length >= 45);
+        assertTrue(LearningRepository.getQuizCorrectWords(true).length >= 48);
+
+        for (String word : LearningRepository.getQuizCorrectWords(true)) {
+            assertFalse("Decomposed nukta found in correct word: " + word, word.contains("\u09BC"));
+        }
+        for (String word : LearningRepository.getQuizWrongWords(true)) {
+            assertFalse("Decomposed nukta found in wrong word: " + word, word.contains("\u09BC"));
+        }
     }
 }

@@ -48,32 +48,21 @@
     <string name="quiz_english_desc">Catch right English words, dodge misspelled ones</string>
     <string name="quiz_bangla_title" translatable="false">বাংলা শব্দ খেলা</string>
     <string name="quiz_bangla_desc" translatable="false">সঠিক বাংলা বানান ধরো, ভুল বানান এড়িয়ে চলো</string>
-    <string name="best_score_en" translatable="false">Best Score: %1$d</string>
-    <string name="best_score_bn" translatable="false">সর্বোচ্চ স্কোর: %1$d</string>
+    <string name="best_score_format">Best Score: %1$d</string>
 
     <!-- Word Catch Game -->
-    <string name="game_score_en" translatable="false">Score: %1$d</string>
-    <string name="game_score_bn" translatable="false">স্কোর: %1$d</string>
-    <string name="game_title_en" translatable="false">Word Catcher</string>
-    <string name="game_title_bn" translatable="false">বাংলা শব্দ খেলা</string>
-    <string name="game_guide_en" translatable="false">Hold screen to fly up, release to drop down.\nCatch correctly spelled words (+10 / +15).\nAvoid wrong spellings!</string>
-    <string name="game_guide_bn" translatable="false">উপরে উঠতে স্ক্রিন ধরে রাখো, নিচে নামতে ছেড়ে দাও।\nসঠিক বানানের শব্দ ধরলে +১০ / +১৫ পয়েন্ট।\nভুল বানান ধরলে খেলা শেষ!</string>
-    <string name="game_start_en" translatable="false">Start Playing</string>
-    <string name="game_start_bn" translatable="false">খেলা শুরু করো</string>
-    <string name="game_hint_hold_en" translatable="false">Hold to fly up • Release to go down</string>
-    <string name="game_hint_hold_bn" translatable="false">উপরে উঠতে ধরে রাখো • নিচে নামতে ছেড়ে দাও</string>
+    <string name="game_score">Score: %1$d</string>
+    <string name="game_guide">Hold screen to fly up, release to drop down.\nCatch correctly spelled words (+10 / +15).\nAvoid wrong spellings!</string>
+    <string name="game_start">Start Playing</string>
+    <string name="game_resume">Resume</string>
+    <string name="game_hint_hold">Hold to fly up • Release to go down</string>
 
     <!-- Game Result -->
-    <string name="result_game_over_en" translatable="false">Great Effort!</string>
-    <string name="result_game_over_bn" translatable="false">দারুণ খেলেছো!</string>
-    <string name="result_your_score_en" translatable="false">Your Score</string>
-    <string name="result_your_score_bn" translatable="false">তোমার স্কোর</string>
-    <string name="result_new_best_en" translatable="false">New High Score!</string>
-    <string name="result_new_best_bn" translatable="false">নতুন সর্বোচ্চ স্কোর!</string>
-    <string name="result_play_again_en" translatable="false">Play Again</string>
-    <string name="result_play_again_bn" translatable="false">আবার খেলো</string>
-    <string name="result_back_menu_en" translatable="false">Quiz Menu</string>
-    <string name="result_back_menu_bn" translatable="false">কুইজ মেনু</string>
+    <string name="result_game_over">Great Effort!</string>
+    <string name="result_your_score">Your Score</string>
+    <string name="result_new_best">New High Score!</string>
+    <string name="result_play_again">Play Again</string>
+    <string name="result_back_menu">Quiz Menu</string>
 
     <!-- Content Descriptions -->
     <string name="cd_back">Go back</string>
@@ -101,7 +90,6 @@
     <string name="audio_error">Audio unavailable</string>
     <string name="voice_error">Check the speech voice for this language.</string>
     <string name="pause_game">Pause game</string>
-    <string name="resume_game">Resume</string>
     <string name="mute">Mute game sounds</string>
     <string name="unmute">Turn on game sounds</string>
     <string name="correction">%1$s → %2$s</string>
@@ -111,4 +99,12 @@
     <string name="badge_picture" translatable="false">?</string>
     <string name="badge_bangla" translatable="false">অ</string>
     <string name="badge_english" translatable="false">Aa</string>
+    <string name="story_part_format">Part %1$d</string>
+    <string name="exit_confirm_title">Leave now?</string>
+    <string name="exit_confirm_message">Your current progress in this round will be lost.</string>
+    <string name="exit_confirm_leave">Leave</string>
+    <string name="exit_confirm_stay">Stay</string>
+    <string name="best_score_picture">Best Score: %1$d / %2$d</string>
+    <string name="cd_audio_seek">Story audio progress</string>
+    <string name="cd_game_arena">Game play area, hold to fly up</string>
 </resources>

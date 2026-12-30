@@ -15,9 +15,9 @@ import java.util.List;
 import cse.sust.kidslearning.R;
 import cse.sust.kidslearning.data.LearningRepository;
 import cse.sust.kidslearning.data.LearningRepository.Category;
+import cse.sust.kidslearning.data.StudyProgress;
 import cse.sust.kidslearning.databinding.ActivityLearningPagerBinding;
 import cse.sust.kidslearning.model.LearningItem;
-import cse.sust.kidslearning.data.StudyProgress;
 import cse.sust.kidslearning.util.SpeechHelper;
 import cse.sust.kidslearning.util.WindowInsetsHelper;
 
@@ -28,10 +28,11 @@ import cse.sust.kidslearning.util.WindowInsetsHelper;
 public class LearningPagerActivity extends AppCompatActivity {
 
     static final String EXTRA_PAGE = "page";
+    private static final String EXTRA_CATEGORY = "extra_category";
+
     private StudyProgress progress;
     private Category category;
-
-    private static final String EXTRA_CATEGORY = "extra_category";
+    private boolean speakBangla;
 
     private ActivityLearningPagerBinding binding;
     private List<LearningItem> items;
@@ -56,12 +57,15 @@ public class LearningPagerActivity extends AppCompatActivity {
         category = parseCategory(getIntent().getStringExtra(EXTRA_CATEGORY));
         boolean isBanglaScript = category == Category.BANGLA_VOWELS
                 || category == Category.BANGLA_CONSONANTS;
+        boolean isBanglaLocale = "bn".equals(
+                getResources().getConfiguration().getLocales().get(0).getLanguage());
+        speakBangla = isBanglaScript || (category == Category.NUMBERS && isBanglaLocale);
 
         items = LearningRepository.getLearningItems(category);
-        speechHelper = new SpeechHelper(this, isBanglaScript);
+        speechHelper = new SpeechHelper(this, speakBangla);
 
         configureHeader(category);
-        setupPager(isBanglaScript);
+        setupPager(isBanglaScript, savedInstanceState == null);
         setupNavigationControls();
     }
 
@@ -98,11 +102,11 @@ public class LearningPagerActivity extends AppCompatActivity {
         binding.btnBack.setOnClickListener(v -> finish());
     }
 
-    private void setupPager(boolean isBanglaScript) {
+    private void setupPager(boolean isBanglaScript, boolean applyInitialPage) {
         LearningCardAdapter adapter = new LearningCardAdapter(
                 items,
                 isBanglaScript,
-                item -> speechHelper.speak(item.getSpeechText())
+                item -> speechHelper.speak(item.getSpeechText(speakBangla))
         );
 
         binding.viewPager.setAdapter(adapter);
@@ -127,8 +131,12 @@ public class LearningPagerActivity extends AppCompatActivity {
             }
         });
 
-        int page = getIntent().getIntExtra(EXTRA_PAGE, 0);
-        if (page >= 0 && page < items.size()) binding.viewPager.setCurrentItem(page, false);
+        if (applyInitialPage) {
+            int page = getIntent().getIntExtra(EXTRA_PAGE, 0);
+            if (page >= 0 && page < items.size()) {
+                binding.viewPager.setCurrentItem(page, false);
+            }
+        }
         binding.btnStar.setOnClickListener(v -> {
             StudyProgress.Card card = new StudyProgress.Card(category, binding.viewPager.getCurrentItem());
             progress.toggleStar(card);
@@ -154,7 +162,7 @@ public class LearningPagerActivity extends AppCompatActivity {
         binding.btnSpeak.setOnClickListener(v -> {
             int current = binding.viewPager.getCurrentItem();
             if (current >= 0 && current < items.size()) {
-                speechHelper.speak(items.get(current).getSpeechText());
+                speechHelper.speak(items.get(current).getSpeechText(speakBangla));
             }
         });
     }

@@ -16,10 +16,11 @@ import cse.sust.kidslearning.model.Story;
 import cse.sust.kidslearning.model.StoryPage;
 
 /**
- * Single source of truth for all learning content, stories, quiz word banks, and high scores.
- * Replaces 100+ hardcoded 2016 Fragment and Adapter classes with clean, maintainable data lists.
+ * Single source of truth for all learning content, stories, quiz word banks, and user preferences.
  */
 public final class LearningRepository {
+
+    public static final String PREFS_NAME = "kids_learning_prefs";
 
     public enum Category {
         ENGLISH_ALPHABET,
@@ -28,9 +29,11 @@ public final class LearningRepository {
         NUMBERS
     }
 
-    private static final String PREFS_NAME = "kids_learning_scores";
     private static final String KEY_HIGH_SCORE_EN = "high_score_en";
     private static final String KEY_HIGH_SCORE_BN = "high_score_bn";
+    private static final String KEY_HIGH_SCORE_PICTURE = "high_score_picture";
+    private static final String KEY_HIGH_SCORE_PICTURE_PREFIX = "high_score_picture_";
+    private static final String KEY_GAME_MUTED = "game_muted";
 
     private static final List<LearningItem> ENGLISH_ALPHABET = Collections.unmodifiableList(Arrays.asList(
             new LearningItem("Aa", "Apple", null, R.drawable.apple, "A for Apple"),
@@ -107,7 +110,7 @@ public final class LearningRepository {
             new LearningItem("শ", "শাকসবজি", null, R.drawable.vegetables, "শাকসবজি"),
             new LearningItem("ষ", "ষাঁড়", null, R.drawable.shar, "ষাঁড়"),
             new LearningItem("স", "সিংহ", null, R.drawable.singho, "সিংহ"),
-            new LearningItem("হ", "হরিণ", null, R.drawable.horin, "হরিণ"),
+            new LearningItem("হ", "হাতি", null, R.drawable.oirabot, "হাতি"),
             new LearningItem("ড়", "ঘুড়ি", null, R.drawable.kite, "ঘুড়ি"),
             new LearningItem("ঢ়", "আষাঢ়", null, R.drawable.ashar, "আষাঢ়"),
             new LearningItem("য়", "ময়না", null, R.drawable.moyna, "ময়না"),
@@ -118,16 +121,16 @@ public final class LearningRepository {
     ));
 
     private static final List<LearningItem> NUMBERS = Collections.unmodifiableList(Arrays.asList(
-            new LearningItem("1 • ১", "One Bird", "একটি পাখি", R.drawable.one, "1, One Bird"),
-            new LearningItem("2 • ২", "Two Birds", "দুইটি পাখি", R.drawable.two, "2, Two Birds"),
-            new LearningItem("3 • ৩", "Three Birds", "তিনটি পাখি", R.drawable.three, "3, Three Birds"),
-            new LearningItem("4 • ৪", "Four Birds", "চারটি পাখি", R.drawable.four, "4, Four Birds"),
-            new LearningItem("5 • ৫", "Five Birds", "পাঁচটি পাখি", R.drawable.five, "5, Five Birds"),
-            new LearningItem("6 • ৬", "Six Birds", "ছয়টি পাখি", R.drawable.six, "6, Six Birds"),
-            new LearningItem("7 • ৭", "Seven Birds", "সাতটি পাখি", R.drawable.seven, "7, Seven Birds"),
-            new LearningItem("8 • ৮", "Eight Birds", "আটটি পাখি", R.drawable.eight, "8, Eight Birds"),
-            new LearningItem("9 • ৯", "Nine Birds", "নয়টি পাখি", R.drawable.nine, "9, Nine Birds"),
-            new LearningItem("10 • ১০", "Ten Birds", "দশটি পাখি", R.drawable.ten, "10, Ten Birds")
+            new LearningItem("1 • ১", "One Bird", "একটি পাখি", R.drawable.one, "1, One Bird", "এক, একটি পাখি"),
+            new LearningItem("2 • ২", "Two Birds", "দুইটি পাখি", R.drawable.two, "2, Two Birds", "দুই, দুইটি পাখি"),
+            new LearningItem("3 • ৩", "Three Birds", "তিনটি পাখি", R.drawable.three, "3, Three Birds", "তিন, তিনটি পাখি"),
+            new LearningItem("4 • ৪", "Four Birds", "চারটি পাখি", R.drawable.four, "4, Four Birds", "চার, চারটি পাখি"),
+            new LearningItem("5 • ৫", "Five Birds", "পাঁচটি পাখি", R.drawable.five, "5, Five Birds", "পাঁচ, পাঁচটি পাখি"),
+            new LearningItem("6 • ৬", "Six Birds", "ছয়টি পাখি", R.drawable.six, "6, Six Birds", "ছয়, ছয়টি পাখি"),
+            new LearningItem("7 • ৭", "Seven Birds", "সাতটি পাখি", R.drawable.seven, "7, Seven Birds", "সাত, সাতটি পাখি"),
+            new LearningItem("8 • ৮", "Eight Birds", "আটটি পাখি", R.drawable.eight, "8, Eight Birds", "আট, আটটি পাখি"),
+            new LearningItem("9 • ৯", "Nine Birds", "নয়টি পাখি", R.drawable.nine, "9, Nine Birds", "নয়, নয়টি পাখি"),
+            new LearningItem("10 • ১০", "Ten Birds", "দশটি পাখি", R.drawable.ten, "10, Ten Birds", "দশ, দশটি পাখি")
     ));
 
     private static final List<Story> STORIES = Collections.unmodifiableList(Arrays.asList(
@@ -198,38 +201,47 @@ public final class LearningRepository {
             )
     ));
 
+    // Aligned directly with ENGLISH_ALPHABET flashcards so kids are quizzed on words they learned.
     private static final String[] ENGLISH_CORRECT_WORDS = {
             "Apple", "Ball", "Car", "Doll", "Elephant", "Fish",
-            "Girl", "Horse", "Ice-cream", "Jacket", "Kite", "Lion",
-            "Moon", "Nurse", "Oranges", "Pen", "Queen", "Rat",
+            "Girl", "Hare", "Ice Cream", "Jacket", "Kite", "Light",
+            "Mango", "Nurse", "Orange", "Plate", "Queen", "Rat",
             "Star", "Tree", "Umbrella", "Vegetables", "Window", "X-ray",
             "Yo-yo", "Zebra"
     };
 
     private static final String[] ENGLISH_WRONG_WORDS = {
             "Apel", "Balll", "Caal", "Dolll", "Elifant", "Fis",
-            "Garl", "Horsse", "Is-creame", "Jaket", "Kait", "Laion",
-            "Moonee", "Nars", "Orengs", "Pennn", "Queeen", "Raaat",
+            "Garl", "Haire", "Is-creame", "Jaket", "Kait", "Lait",
+            "Manggo", "Nars", "Orenge", "Plait", "Queeen", "Raaat",
             "Staaar", "Trei", "Umbrela", "Vegitebols", "Windous", "X-re",
             "Yi-yi", "Zibra"
     };
 
+    // Aligned with BANGLA_VOWELS and BANGLA_CONSONANTS flashcards (using precomposed Unicode).
     private static final String[] BANGLA_CORRECT_WORDS = {
-            "অজগর", "আম", "ইঁদুর", "ঈগল", "উট", "ঊষা", "ঋতু", "একতারা", "ঐরাবত", "ওজন", "ঔষধ",
+            "অজগর", "আম", "ইঁদুর", "ঈগল", "উট", "ঊষা", "ঋষি", "একতারা", "ঐরাবত", "ওজন", "ঔষধ",
             "কলম", "খাতা", "গাড়ি", "ঘোড়া", "ব্যাঙ", "চাঁদ", "ছাতা", "জানালা", "ঝাড়ু", "মিঞা", "টিয়া",
             "ঠেলা", "ডালিম", "ঢোল", "হরিণ", "তারা", "থালা", "দরজা", "ধনুক", "নৌকা", "পেঁপে", "ফল",
-            "বল", "ভালুক", "মাছ", "যমজ", "রানি", "লাটিম", "শাকসবজি", "ষাঁড়", "সিংহ", "আষাঢ়", "ময়না", "বিদ্যুৎ"
+            "বল", "ভালুক", "মাছ", "যমজ", "রানি", "লাটিম", "শাকসবজি", "ষাঁড়", "সিংহ", "হাতি", "ঘুড়ি",
+            "আষাঢ়", "ময়না", "বিদ্যুৎ", "প্রাতঃকাল"
     };
 
     private static final String[] BANGLA_WRONG_WORDS = {
-            "অজাগর", "আমম", "ইডুর", "ঈগোল", "উটট", "ঊশা", "ঋটু", "একটারা", "ঐরাবট", "ওজন্ন", "ঔষদ",
+            "অজাগর", "আমম", "ইডুর", "ঈগোল", "উটট", "ঊশা", "ঋশি", "একটারা", "ঐরাবট", "ওজন্ন", "ঔষদ",
             "কলোম", "খাত্তা", "গারি", "ঘোড়ড়া", "ব্যাঙঙ", "চাঁধ", "ছাত্তা", "জানাল্লা", "ঝারু", "মিআ", "টিআ",
             "ঠেল্লা", "দালিম", "ঢোলল", "হরীন", "টারা", "থাল্লা", "দরঝা", "ধনোক", "নৌক", "পেঁপ", "ফলল",
-            "বল্লল", "ভালল্লুক", "মাছছ", "যমোজ", "রানই", "লাতিম", "শাকসবঝি", "ষাঁড়ড়", "সিংঘ", "আষাঢ়ঢ়", "ময়োনা", "বিদদদ্যুৎ"
+            "বল্লল", "ভালল্লুক", "মাছছ", "যমোজ", "রানই", "লাতিম", "শাকসবঝি", "ষাঁড়ড়", "সিংঘ", "হাতী", "ঘুরি",
+            "আষাঢ়ঢ়", "ময়োনা", "বিদদদ্যুৎ", "প্রাতকাল"
     };
 
     private LearningRepository() {
         // Utility class
+    }
+
+    @NonNull
+    public static SharedPreferences getPreferences(@NonNull Context context) {
+        return context.getApplicationContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 
     @NonNull
@@ -276,8 +288,7 @@ public final class LearningRepository {
     }
 
     public static int getHighScore(@NonNull Context context, boolean isBangla) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getInt(isBangla ? KEY_HIGH_SCORE_BN : KEY_HIGH_SCORE_EN, 0);
+        return getPreferences(context).getInt(isBangla ? KEY_HIGH_SCORE_BN : KEY_HIGH_SCORE_EN, 0);
     }
 
     /**
@@ -286,7 +297,7 @@ public final class LearningRepository {
      * @return {@code true} if a new high score was set.
      */
     public static boolean saveHighScoreIfBetter(@NonNull Context context, boolean isBangla, int score) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        SharedPreferences prefs = getPreferences(context);
         String key = isBangla ? KEY_HIGH_SCORE_BN : KEY_HIGH_SCORE_EN;
         int currentBest = prefs.getInt(key, 0);
         if (score > currentBest) {
@@ -294,5 +305,56 @@ public final class LearningRepository {
             return true;
         }
         return false;
+    }
+
+    public static boolean isGameMuted(@NonNull Context context) {
+        return getPreferences(context).getBoolean(KEY_GAME_MUTED, false);
+    }
+
+    public static void setGameMuted(@NonNull Context context, boolean muted) {
+        getPreferences(context).edit().putBoolean(KEY_GAME_MUTED, muted).apply();
+    }
+
+    public static int getPictureHighScore(@NonNull Context context) {
+        return getPreferences(context).getInt(KEY_HIGH_SCORE_PICTURE, 0);
+    }
+
+    public static int getPictureHighScore(@NonNull Context context, @NonNull Category category) {
+        return getPreferences(context).getInt(KEY_HIGH_SCORE_PICTURE_PREFIX + category.name(), 0);
+    }
+
+    public static boolean savePictureHighScoreIfBetter(@NonNull Context context, int score) {
+        SharedPreferences prefs = getPreferences(context);
+        int currentBest = prefs.getInt(KEY_HIGH_SCORE_PICTURE, 0);
+        if (score > currentBest) {
+            prefs.edit().putInt(KEY_HIGH_SCORE_PICTURE, score).apply();
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean savePictureHighScoreIfBetter(
+            @NonNull Context context,
+            @NonNull Category category,
+            int score
+    ) {
+        SharedPreferences prefs = getPreferences(context);
+        String key = KEY_HIGH_SCORE_PICTURE_PREFIX + category.name();
+        int currentCategoryBest = prefs.getInt(key, 0);
+        int currentOverallBest = prefs.getInt(KEY_HIGH_SCORE_PICTURE, 0);
+        SharedPreferences.Editor editor = null;
+        boolean newCategoryBest = false;
+        if (score > currentCategoryBest) {
+            editor = prefs.edit().putInt(key, score);
+            newCategoryBest = true;
+        }
+        if (score > currentOverallBest) {
+            if (editor == null) editor = prefs.edit();
+            editor.putInt(KEY_HIGH_SCORE_PICTURE, score);
+        }
+        if (editor != null) {
+            editor.apply();
+        }
+        return newCategoryBest;
     }
 }

@@ -36,6 +36,11 @@
                     android:layout_marginHorizontal="10dp"
                     android:layout_weight="1"
                     android:text="@string/quiz_picture_title" />
+                <ImageButton
+                    android:id="@+id/btnSound"
+                    style="@style/BubbleButton"
+                    android:contentDescription="@string/mute"
+                    android:src="@drawable/ic_volume" />
             </LinearLayout>
 
             <TextView

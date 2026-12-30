@@ -54,13 +54,19 @@ public class LearningCardAdapter extends RecyclerView.Adapter<LearningCardAdapte
     }
 
     @Override
+    public void onViewRecycled(@NonNull CardViewHolder holder) {
+        super.onViewRecycled(holder);
+        Illustrations.clear(holder.binding.ivIllustration);
+    }
+
+    @Override
     public int getItemCount() {
         return items.size();
     }
 
     final class CardViewHolder extends RecyclerView.ViewHolder {
 
-        private final ItemLearningCardBinding binding;
+        final ItemLearningCardBinding binding;
 
         CardViewHolder(@NonNull ItemLearningCardBinding binding) {
             super(binding.getRoot());

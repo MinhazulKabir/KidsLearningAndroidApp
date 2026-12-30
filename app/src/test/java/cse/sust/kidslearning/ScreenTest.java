@@ -1,6 +1,7 @@
 package cse.sust.kidslearning;
 
 import android.content.Intent;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 
@@ -17,6 +18,7 @@ import org.robolectric.shadows.ShadowDialog;
 
 import cse.sust.kidslearning.data.LearningRepository.Category;
 import cse.sust.kidslearning.data.StudyProgress;
+import cse.sust.kidslearning.ui.GameResultActivity;
 import cse.sust.kidslearning.ui.LearningPagerActivity;
 import cse.sust.kidslearning.ui.MainActivity;
 import cse.sust.kidslearning.ui.PictureQuizActivity;
@@ -95,6 +97,17 @@ public class ScreenTest {
     }
 
     @Test
+    public void storyReaderDoesNotAutoPlayAfterPauseResumeAndSaveState() {
+        Intent intent = StoryReaderActivity.createIntent(RuntimeEnvironment.getApplication(), "thirsty_crow");
+        try (var controller = Robolectric.buildActivity(StoryReaderActivity.class, intent).setup()) {
+            controller.pause().resume();
+            Bundle saved = new Bundle();
+            controller.saveInstanceState(saved);
+            assertFalse(saved.getBoolean("was_playing", false));
+        }
+    }
+
+    @Test
     public void pictureQuizRequiresAnAnswerAndFinishesAfterFiveQuestions() {
         try (var controller = Robolectric.buildActivity(PictureQuizActivity.class).setup()) {
             PictureQuizActivity activity = controller.get();
@@ -126,6 +139,30 @@ public class ScreenTest {
             assertEquals(View.GONE, overlay.getVisibility());
             activity.findViewById(R.id.btnPauseGame).performClick();
             assertEquals(View.VISIBLE, overlay.getVisibility());
+            ImageButton sound = activity.findViewById(R.id.btnSound);
+            sound.performClick();
+            assertEquals(activity.getString(R.string.unmute), sound.getContentDescription());
+        }
+    }
+
+    @Test
+    public void gameResultHidesEmptyCorrection() {
+        Intent intent = GameResultActivity.createIntent(RuntimeEnvironment.getApplication(), 25, false, "");
+        try (var controller = Robolectric.buildActivity(GameResultActivity.class, intent).setup()) {
+            GameResultActivity activity = controller.get();
+            assertEquals(View.GONE, activity.findViewById(R.id.tvCorrection).getVisibility());
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "bn-w360dp-h640dp-port-mdpi")
+    public void pictureQuizShowsBanglaNumbersAndCanMute() {
+        try (var controller = Robolectric.buildActivity(PictureQuizActivity.class).setup()) {
+            PictureQuizActivity activity = controller.get();
+            AlertDialog dialog = (AlertDialog) ShadowDialog.getLatestDialog();
+            dialog.getListView().performItemClick(null, 3, 0);
+            android.widget.TextView first = activity.findViewById(R.id.first);
+            assertTrue(first.getText().toString().contains("পাখি"));
             ImageButton sound = activity.findViewById(R.id.btnSound);
             sound.performClick();
             assertEquals(activity.getString(R.string.unmute), sound.getContentDescription());

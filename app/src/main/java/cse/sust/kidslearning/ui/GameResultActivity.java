@@ -42,28 +42,37 @@ public class GameResultActivity extends AppCompatActivity {
 
         int score = getIntent().getIntExtra(EXTRA_SCORE, 0);
         boolean isBangla = getIntent().getBooleanExtra(EXTRA_IS_BANGLA, false);
+        boolean isBanglaLocale = "bn".equals(
+                getResources().getConfiguration().getLocales().get(0).getLanguage());
 
-        binding.tvCorrection.setText(getIntent().getStringExtra("correction"));
+        String correction = getIntent().getStringExtra("correction");
+        if (correction != null && !correction.trim().isEmpty()) {
+            binding.tvCorrection.setVisibility(View.VISIBLE);
+            binding.tvCorrection.setText(correction);
+        } else {
+            binding.tvCorrection.setVisibility(View.GONE);
+        }
+
         boolean isNewBest = savedInstanceState == null
                 ? LearningRepository.saveHighScoreIfBetter(this, isBangla, score)
                 : savedInstanceState.getBoolean("newBest");
         int bestScore = LearningRepository.getHighScore(this, isBangla);
 
-        binding.tvHeadline.setText(isBangla ? R.string.result_game_over_bn : R.string.result_game_over_en);
-        binding.tvScoreCaption.setText(isBangla ? R.string.result_your_score_bn : R.string.result_your_score_en);
+        binding.tvHeadline.setText(R.string.result_game_over);
+        binding.tvScoreCaption.setText(R.string.result_your_score);
         binding.tvScore.setText(String.valueOf(score));
-        binding.tvHighScore.setText(getString(isBangla ? R.string.best_score_bn : R.string.best_score_en, bestScore));
-        binding.btnPlayAgain.setText(isBangla ? R.string.result_play_again_bn : R.string.result_play_again_en);
-        binding.btnQuizMenu.setText(isBangla ? R.string.result_back_menu_bn : R.string.result_back_menu_en);
+        binding.tvHighScore.setText(getString(R.string.best_score_format, bestScore));
+        binding.btnPlayAgain.setText(R.string.result_play_again);
+        binding.btnQuizMenu.setText(R.string.result_back_menu);
 
         if (isNewBest && score > 0) {
             binding.tvNewBestBadge.setVisibility(View.VISIBLE);
-            binding.tvNewBestBadge.setText(isBangla ? R.string.result_new_best_bn : R.string.result_new_best_en);
+            binding.tvNewBestBadge.setText(R.string.result_new_best);
         } else {
             binding.tvNewBestBadge.setVisibility(View.GONE);
         }
 
-        if (isBangla) {
+        if (isBanglaLocale) {
             FontHelper.applyBanglaFont(
                     binding.tvHeadline,
                     binding.tvNewBestBadge,
@@ -72,6 +81,9 @@ public class GameResultActivity extends AppCompatActivity {
                     binding.btnPlayAgain,
                     binding.btnQuizMenu
             );
+        }
+        if (isBangla) {
+            FontHelper.applyBanglaFont(binding.tvCorrection);
         }
 
         binding.btnPlayAgain.setOnClickListener(v -> {
